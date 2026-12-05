@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  /* Altius Brand System */
+  --navy: #0B1F3B;
+  --navy-light: #132d54;
+  --navy-dark: #06111f;
+  --teal: #2DD4BF;
+  --teal-light: #5eead4;
+  --teal-dark: #14b8a6;
+  --gold: #F5C542;
+  --gold-light: #fcd34d;
+  --surface: #F7F9FC;
+  --card: #ffffff;
+  --border: #E2E8F0;
+  --text: #0F172A;
+  --text-muted: #64748B;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+}
+
+@theme inline {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Sora', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Sora', system-ui, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .font-heading {
+    font-family: 'Sora', system-ui, sans-serif;
+  }
+  .font-serif {
+    font-family: 'Source Serif 4', Georgia, serif;
+  }
+}
