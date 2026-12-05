@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Altius Academy
 
-## Getting Started
+Altius is a Next.js learning platform for 11+ and Year 6 SATs preparation. This folder is a clean snapshot of the current project source.
 
-First, run the development server:
+## Run it locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install Node.js (LTS) and PostgreSQL.
+2. Open a terminal in this folder and run `npm install`.
+3. Copy `.env.example` to `.env.local` and fill in the values for your own database and services. Never commit `.env.local`.
+4. Set up the database schema with `npx prisma db push`.
+5. Start the app with `npm run dev -- --port 3001` and open `http://localhost:3001`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app uses Prisma/PostgreSQL, NextAuth, Stripe, and GoCardless. The relevant credentials are not included in this repository. Create or obtain your own service credentials and add them only to `.env.local` locally or to Vercel Environment Variables for a deployment.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Useful commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev -- --port 3001` — development server
+- `npm run build` — production build
+- `npm run lint` — lint source files
+- `npx prisma db push` — apply the Prisma schema to the configured database
 
-## Learn More
+The current snapshot reflects the requested removal of the old question bank. It does not include the old downloaded exam PDFs or a replacement question set. Review the question data and database seed before running any seed command.
 
-To learn more about Next.js, take a look at the following resources:
+## Project map
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app` — pages, API routes, dashboard and parent areas
+- `src/components` — shared interface components
+- `src/lib` — authentication, teaching content, question generation and utilities
+- `prisma` — database schema and seed script
+- `Altius_100_Algebra_Geometry_Word_Problems.docx` — the review document created for the new algebra/geometry questions
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Publishing
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The Git repository is intended to be private. Once it is connected to GitHub, it can be linked to the existing Vercel project so pushes to the production branch can trigger deployments. Keep every API key and database password in Vercel's environment settings, never in source files.
