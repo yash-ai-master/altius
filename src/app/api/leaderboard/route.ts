@@ -1,93 +1,90 @@
 import { type NextRequest } from "next/server";
+import { z } from "zod";
 import { getSession } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
 
+function studentId(session: NonNullable<Awaited<ReturnType<typeof getSession>>>) {
+  const user = session.user as typeof session.user & { id: string; role?: string };
+  return user.role === "STUDENT" ? user.id : null;
+}
+
 export async function GET(request: NextRequest) {
   const session = await getSession();
-  if (!session?.user) {
-    return Response.json({ error: "Unauthorized" }, { status: 401 });
+  if (!session?.user) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = studentId(session);
+  if (!userId) return Response.json({ error: "Student account required" }, { status: 403 });
+
+  const student = await db.studentProfile.findUnique({
+    where: { userId },
+    select: { parentId: true, leaderboardOptIn: true, leaderboardDisplayName: true },
+  });
+  if (!student) return Response.json({ error: "Student profile not found" }, { status: 404 });
+  if (!student.parentId) {
+    return Response.json({
+      leaderboard: [], currentUserEntry: null, optIn: student.leaderboardOptIn,
+      displayName: student.leaderboardDisplayName ?? "", groupAvailable: false,
+    });
   }
 
-  const searchParams = request.nextUrl.searchParams;
-  const period = searchParams.get("period") || "all";
-
-  const where =
-    period === "week"
-      ? {
-          lastActiveDate: {
-            gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
-          },
-        }
-      : {};
-
-  const topStudents = await db.studentProfile.findMany({
-    where,
-    orderBy: { totalXp: "desc" },
-    take: 20,
-    include: {
-      user: {
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-          avatarUrl: true,
-        },
-      },
-    },
+  const period = request.nextUrl.searchParams.get("period") === "all" ? "all" : "week";
+  const where = {
+    parentId: student.parentId,
+    leaderboardOptIn: true,
+    ...(period === "week" ? { lastActiveDate: { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) } } : {}),
+  };
+  const students = await db.studentProfile.findMany({
+    where, orderBy: [{ totalXp: "desc" }, { id: "asc" }], take: 20,
+    select: { userId: true, leaderboardDisplayName: true, totalXp: true, streakDays: true },
   });
-
-  const leaderboard = topStudents.map((s, i) => ({
-    rank: i + 1,
-    userId: s.userId,
-    firstName: s.user.firstName,
-    lastName: s.user.lastName,
-    avatarUrl: s.user.avatarUrl,
-    totalXp: s.totalXp,
-    streakDays: s.streakDays,
-    level: Math.floor(s.totalXp / 500) + 1,
+  const leaderboard = students.map((s, index) => ({
+    rank: index + 1, displayName: s.leaderboardDisplayName ?? "Learner",
+    totalXp: s.totalXp, streakDays: s.streakDays,
+    level: Math.floor(s.totalXp / 500) + 1, isCurrentUser: s.userId === userId,
   }));
 
-  const currentUserId = (session.user as Record<string, unknown>).id as string;
-  const isInTop20 = leaderboard.some((e) => e.userId === currentUserId);
-
   let currentUserEntry = null;
-
-  if (!isInTop20) {
-    // Count how many students have more XP than the current user
-    const currentStudent = await db.studentProfile.findUnique({
-      where: { userId: currentUserId },
-      include: {
-        user: {
-          select: {
-            id: true,
-            firstName: true,
-            lastName: true,
-            avatarUrl: true,
-          },
-        },
-      },
-    });
-
-    if (currentStudent) {
-      const rank = await db.studentProfile.count({
-        where: {
-          ...where,
-          totalXp: { gt: currentStudent.totalXp },
-        },
-      });
-
-      currentUserEntry = {
-        rank: rank + 1,
-        userId: currentStudent.userId,
-        firstName: currentStudent.user.firstName,
-        lastName: currentStudent.user.lastName,
-        avatarUrl: currentStudent.user.avatarUrl,
-        totalXp: currentStudent.totalXp,
-        streakDays: currentStudent.streakDays,
-        level: Math.floor(currentStudent.totalXp / 500) + 1,
+  if (student.leaderboardOptIn && student.leaderboardDisplayName) {
+    const current = await db.studentProfile.findUnique({ where: { userId }, select: { totalXp: true, streakDays: true } });
+    if (current) {
+      const rank = await db.studentProfile.count({ where: { ...where, totalXp: { gt: current.totalXp } } });
+      if (rank >= 20) currentUserEntry = {
+        rank: rank + 1, displayName: student.leaderboardDisplayName,
+        totalXp: current.totalXp, streakDays: current.streakDays,
+        level: Math.floor(current.totalXp / 500) + 1, isCurrentUser: true,
       };
     }
   }
+  return Response.json({
+    leaderboard, currentUserEntry, optIn: student.leaderboardOptIn,
+    displayName: student.leaderboardDisplayName ?? "", groupAvailable: true,
+  });
+}
 
-  return Response.json({ leaderboard, currentUserEntry });
+export async function PATCH(request: Request) {
+  const session = await getSession();
+  if (!session?.user) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = studentId(session);
+  if (!userId) return Response.json({ error: "Student account required" }, { status: 403 });
+
+  let body: unknown;
+  try { body = await request.json(); }
+  catch { return Response.json({ error: "Invalid request body" }, { status: 400 }); }
+  const parsed = z.object({ optIn: z.boolean(), displayName: z.string().trim().min(1).max(24).optional() }).safeParse(body);
+  if (!parsed.success || (parsed.data.optIn && !parsed.data.displayName)) {
+    return Response.json({ error: "Choose a nickname (up to 24 characters) to opt in." }, { status: 400 });
+  }
+
+  const student = await db.studentProfile.findUnique({ where: { userId }, select: { id: true } });
+  if (!student) return Response.json({ error: "Student profile not found" }, { status: 404 });
+  await db.studentProfile.update({
+    where: { id: student.id },
+    data: {
+      leaderboardOptIn: parsed.data.optIn,
+      leaderboardDisplayName: parsed.data.optIn ? parsed.data.displayName : null,
+    },
+  });
+  return Response.json({
+    optIn: parsed.data.optIn,
+    displayName: parsed.data.optIn ? parsed.data.displayName : "",
+  });
 }
