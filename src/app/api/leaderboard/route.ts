@@ -74,8 +74,11 @@ export async function PATCH(request: Request) {
     return Response.json({ error: "Choose a nickname (up to 24 characters) to opt in." }, { status: 400 });
   }
 
-  const student = await db.studentProfile.findUnique({ where: { userId }, select: { id: true } });
+  const student = await db.studentProfile.findUnique({ where: { userId }, select: { id: true, parentId: true } });
   if (!student) return Response.json({ error: "Student profile not found" }, { status: 404 });
+  if (parsed.data.optIn && !student.parentId) {
+    return Response.json({ error: "A parent must link this student account before joining a family leaderboard." }, { status: 409 });
+  }
   await db.studentProfile.update({
     where: { id: student.id },
     data: {
