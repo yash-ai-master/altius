@@ -147,7 +147,7 @@ export default function PracticeTestsPage() {
               <Card className="space-y-2 p-5">
                 <h2 className="font-semibold text-[var(--text)]">Practice sets are not loaded yet</h2>
                 <p className="text-sm text-[var(--text-muted)]">
-                  Run <code>npm run db:seed:questions</code> after setting up the database to add the 80 supplied questions.
+                  Run <code>npm run db:seed:questions</code> after setting up the database to add the 170 supplied questions.
                 </p>
               </Card>
             ) : tests.map((test) => (
