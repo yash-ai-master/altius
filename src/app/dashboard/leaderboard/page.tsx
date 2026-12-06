@@ -140,11 +140,11 @@ export default function LeaderboardPage() {
           <label className="block text-sm font-medium text-gray-700" htmlFor="leaderboard-name">Leaderboard nickname</label>
           <input id="leaderboard-name" maxLength={24} value={displayName} onChange={(event) => setDisplayName(event.target.value)} className="w-full max-w-sm rounded-lg border border-gray-300 px-3 py-2 text-sm" placeholder="Choose a nickname" />
           <label className="flex items-center gap-2 text-sm text-gray-700">
-            <input type="checkbox" checked={optIn} onChange={(event) => setOptIn(event.target.checked)} />
+            <input type="checkbox" checked={optIn} disabled={!groupAvailable} onChange={(event) => setOptIn(event.target.checked)} />
             Show my nickname and scores to opted-in students in my family group
           </label>
           <div className="flex items-center gap-3">
-            <Button onClick={saveLeaderboardPrivacy} disabled={savingPrivacy || (optIn && !displayName.trim())}>
+            <Button onClick={saveLeaderboardPrivacy} disabled={savingPrivacy || !groupAvailable || (optIn && !displayName.trim())}>
               {savingPrivacy ? "Saving…" : "Save privacy settings"}
             </Button>
             {privacyMessage && <p role="status" className="text-sm text-gray-600">{privacyMessage}</p>}
