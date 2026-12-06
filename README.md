@@ -21,7 +21,7 @@ The app uses Prisma/PostgreSQL, NextAuth, Stripe, and GoCardless. The relevant c
 - `npx prisma db push` — apply the Prisma schema to the configured database
 - `npm run db:seed:questions` — safely add or refresh the supplied practice sets
 
-The curated question sets include number operations and place value, hard number sequences, and factors and multiples. The question seeder only upserts these sets; it does not clear questions, attempts, or saved answers.
+The curated question sets cover number operations and place value, hard number sequences, factors and multiples, algebra and number machines, fractions and decimals, and ratios and percentages. The question seeder only upserts these sets; it does not clear questions, attempts, or saved answers.
 
 ## Project map
 
