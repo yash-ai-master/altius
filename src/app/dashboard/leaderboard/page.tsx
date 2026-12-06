@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSession } from "next-auth/react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,13 +9,11 @@ import { cn } from "@/lib/utils";
 
 interface LeaderboardEntry {
   rank: number;
-  userId: string;
-  firstName: string;
-  lastName: string;
-  avatarUrl: string | null;
+  displayName: string;
   totalXp: number;
   streakDays: number;
   level: number;
+  isCurrentUser: boolean;
 }
 
 type Period = "week" | "all";
@@ -40,8 +37,8 @@ function getAvatarColor(name: string) {
   return avatarColors[Math.abs(hash) % avatarColors.length];
 }
 
-function getInitials(firstName: string, lastName: string) {
-  return `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase();
+function getInitials(displayName: string) {
+  return displayName.trim().charAt(0).toUpperCase() || "?";
 }
 
 function getRankIcon(rank: number) {
@@ -59,15 +56,16 @@ function getRankAccent(rank: number) {
 }
 
 export default function LeaderboardPage() {
-  const { data: session } = useSession();
+  const [optIn, setOptIn] = useState(false);
+  const [displayName, setDisplayName] = useState("");
+  const [groupAvailable, setGroupAvailable] = useState(true);
+  const [savingPrivacy, setSavingPrivacy] = useState(false);
+  const [privacyMessage, setPrivacyMessage] = useState("");
   const [period, setPeriod] = useState<Period>("week");
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
   const [currentUserEntry, setCurrentUserEntry] =
     useState<LeaderboardEntry | null>(null);
   const [loading, setLoading] = useState(true);
-
-  const currentUserId = (session?.user as Record<string, unknown> | undefined)
-    ?.id as string | undefined;
 
   useEffect(() => {
     async function fetchLeaderboard() {
@@ -78,6 +76,9 @@ export default function LeaderboardPage() {
           const data = await res.json();
           setLeaderboard(data.leaderboard);
           setCurrentUserEntry(data.currentUserEntry);
+          setOptIn(data.optIn);
+          setDisplayName(data.displayName);
+          setGroupAvailable(data.groupAvailable);
         }
       } finally {
         setLoading(false);
@@ -85,6 +86,33 @@ export default function LeaderboardPage() {
     }
     fetchLeaderboard();
   }, [period]);
+
+  async function saveLeaderboardPrivacy() {
+    setSavingPrivacy(true);
+    setPrivacyMessage("");
+    try {
+      const res = await fetch("/api/leaderboard", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ optIn, displayName }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Could not save leaderboard settings.");
+      setOptIn(data.optIn);
+      setDisplayName(data.displayName);
+      setPrivacyMessage(data.optIn ? "Your nickname is on your family leaderboard." : "You are hidden from the family leaderboard.");
+      const refresh = await fetch(`/api/leaderboard?period=${period}`);
+      if (refresh.ok) {
+        const board = await refresh.json();
+        setLeaderboard(board.leaderboard);
+        setCurrentUserEntry(board.currentUserEntry);
+      }
+    } catch (cause) {
+      setPrivacyMessage(cause instanceof Error ? cause.message : "Could not save leaderboard settings.");
+    } finally {
+      setSavingPrivacy(false);
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -99,6 +127,30 @@ export default function LeaderboardPage() {
           </p>
         </div>
       </div>
+
+      <Card>
+        <CardHeader><CardTitle>Privacy and display</CardTitle></CardHeader>
+        <CardContent className="space-y-3">
+          <p className="text-sm text-gray-600">
+            Leaderboards are limited to students linked to your family account. Use a nickname; your real name, account ID and profile avatar are never shown. You are hidden unless you opt in.
+          </p>
+          {!groupAvailable && (
+            <p className="text-sm text-amber-700">A parent has not linked this student account yet, so no shared family ranking is available.</p>
+          )}
+          <label className="block text-sm font-medium text-gray-700" htmlFor="leaderboard-name">Leaderboard nickname</label>
+          <input id="leaderboard-name" maxLength={24} value={displayName} onChange={(event) => setDisplayName(event.target.value)} className="w-full max-w-sm rounded-lg border border-gray-300 px-3 py-2 text-sm" placeholder="Choose a nickname" />
+          <label className="flex items-center gap-2 text-sm text-gray-700">
+            <input type="checkbox" checked={optIn} onChange={(event) => setOptIn(event.target.checked)} />
+            Show my nickname and scores to opted-in students in my family group
+          </label>
+          <div className="flex items-center gap-3">
+            <Button onClick={saveLeaderboardPrivacy} disabled={savingPrivacy || (optIn && !displayName.trim())}>
+              {savingPrivacy ? "Saving…" : "Save privacy settings"}
+            </Button>
+            {privacyMessage && <p role="status" className="text-sm text-gray-600">{privacyMessage}</p>}
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Period tabs */}
       <div className="flex gap-2">
@@ -138,18 +190,18 @@ export default function LeaderboardPage() {
           ) : leaderboard.length === 0 ? (
             <div className="text-center py-12 text-gray-500">
               <Trophy className="h-12 w-12 mx-auto mb-3 text-gray-300" />
-              <p className="font-medium">No students yet!</p>
+              <p className="font-medium">{groupAvailable ? "No opted-in students this week." : "No family leaderboard yet."}</p>
               <p className="text-sm mt-1">
-                Complete some practice to appear on the leaderboard.
+                {groupAvailable ? "Opt in to appear here using your nickname." : "Ask your parent to link this student account to the family account."}
               </p>
             </div>
           ) : (
             <div className="space-y-2">
               {leaderboard.map((entry) => {
-                const isCurrentUser = entry.userId === currentUserId;
+                const isCurrentUser = entry.isCurrentUser;
                 return (
                   <div
-                    key={entry.userId}
+                    key={entry.rank}
                     className={cn(
                       "flex items-center gap-4 p-3 rounded-lg transition-colors",
                       getRankAccent(entry.rank),
@@ -172,10 +224,10 @@ export default function LeaderboardPage() {
                     <div
                       className={cn(
                         "h-10 w-10 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0",
-                        getAvatarColor(entry.firstName + entry.lastName)
+                        getAvatarColor(entry.displayName)
                       )}
                     >
-                      {getInitials(entry.firstName, entry.lastName)}
+                      {getInitials(entry.displayName)}
                     </div>
 
                     {/* Name and level */}
@@ -186,7 +238,7 @@ export default function LeaderboardPage() {
                           isCurrentUser && "text-blue-700"
                         )}
                       >
-                        {entry.firstName} {entry.lastName}
+                        {entry.displayName}
                         {isCurrentUser && (
                           <span className="text-xs font-normal text-blue-500 ml-2">
                             (You)
@@ -236,21 +288,14 @@ export default function LeaderboardPage() {
                     <div
                       className={cn(
                         "h-10 w-10 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0",
-                        getAvatarColor(
-                          currentUserEntry.firstName +
-                            currentUserEntry.lastName
-                        )
+                        getAvatarColor(currentUserEntry.displayName)
                       )}
                     >
-                      {getInitials(
-                        currentUserEntry.firstName,
-                        currentUserEntry.lastName
-                      )}
+                      {getInitials(currentUserEntry.displayName)}
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-semibold text-blue-700 truncate">
-                        {currentUserEntry.firstName}{" "}
-                        {currentUserEntry.lastName}
+                        {currentUserEntry.displayName}
                         <span className="text-xs font-normal text-blue-500 ml-2">
                           (You)
                         </span>
