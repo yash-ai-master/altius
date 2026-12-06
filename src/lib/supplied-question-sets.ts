@@ -1178,5 +1178,1301 @@ export const SUPPLIED_QUESTION_SETS: SuppliedQuestionSet[] = [
         "explanation": "The HCF divides each of the numbers, so it is a factor of each one."
       }
     ]
+  },
+  {
+    "id": "supplied-algebra-machines",
+    "title": "Algebra and Number Machines",
+    "description": "30 questions on equations, number machines, geometry, bearings and real-world problems.",
+    "subject": "MATHS",
+    "topicSlug": "algebra",
+    "difficulty": "HARD",
+    "timeLimitMinutes": 30,
+    "source": "Algebra_Number_Machines_Real_World_30Q.pdf",
+    "questions": [
+      {
+        "id": "supplied-algebra-machines-001",
+        "number": 1,
+        "questionText": "Solve: 3x + 7 = 31",
+        "options": [
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "correctAnswer": "C",
+        "answerText": "8",
+        "explanation": "Subtract 7 from 31, then divide by 3: x = 8."
+      },
+      {
+        "id": "supplied-algebra-machines-002",
+        "number": 2,
+        "questionText": "A number machine doubles a number then adds 5. Output 29. Input?",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "correctAnswer": "C",
+        "answerText": "12",
+        "explanation": "2n + 5 = 29, so the input is 12."
+      },
+      {
+        "id": "supplied-algebra-machines-003",
+        "number": 3,
+        "questionText": "Perimeter of a rectangle is 50 cm. Length = x+3, width = x-2. Find x.",
+        "options": [
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        "correctAnswer": "B",
+        "answerText": "12",
+        "explanation": "The perimeter is 2((x + 3) + (x − 2)) = 4x + 2; setting it to 50 gives x = 12."
+      },
+      {
+        "id": "supplied-algebra-machines-004",
+        "number": 4,
+        "questionText": "Solve: 5(2x-1)=35",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correctAnswer": "B",
+        "answerText": "4",
+        "explanation": "10x − 5 = 35, so x = 4."
+      },
+      {
+        "id": "supplied-algebra-machines-005",
+        "number": 5,
+        "questionText": "A taxi charges £4 plus £2 per mile. Total cost £22. Miles travelled?",
+        "options": [
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "correctAnswer": "C",
+        "answerText": "9",
+        "explanation": "4 + 2m = 22, so the taxi travelled 9 miles."
+      },
+      {
+        "id": "supplied-algebra-machines-006",
+        "number": 6,
+        "questionText": "Number machine: multiply by 4, subtract 7. Output 29. Input?",
+        "options": [
+          "8",
+          "9",
+          "10",
+          "11"
+        ],
+        "correctAnswer": "B",
+        "answerText": "9",
+        "explanation": "4n − 7 = 29, so the input is 9."
+      },
+      {
+        "id": "supplied-algebra-machines-007",
+        "number": 7,
+        "questionText": "Angles on a straight line are (3x+10)° and (2x+20)°. Find x.",
+        "options": [
+          "25",
+          "30",
+          "35",
+          "40"
+        ],
+        "correctAnswer": "B",
+        "answerText": "30",
+        "explanation": "The angles total 180°: 5x + 30 = 180, giving x = 30."
+      },
+      {
+        "id": "supplied-algebra-machines-008",
+        "number": 8,
+        "questionText": "Solve: x/4 + 6 = 11",
+        "options": [
+          "16",
+          "18",
+          "20",
+          "22"
+        ],
+        "correctAnswer": "C",
+        "answerText": "20",
+        "explanation": "x/4 = 5, so x = 20."
+      },
+      {
+        "id": "supplied-algebra-machines-009",
+        "number": 9,
+        "questionText": "A shop sells notebooks for £x each. 8 notebooks cost £36. Find x.",
+        "options": [
+          "4",
+          "4.5",
+          "5",
+          "5.5"
+        ],
+        "correctAnswer": "B",
+        "answerText": "4.5",
+        "explanation": "36 ÷ 8 = 4.5, so each notebook costs £4.50."
+      },
+      {
+        "id": "supplied-algebra-machines-010",
+        "number": 10,
+        "questionText": "Number machine: add 8 then divide by 5. Output 3. Input?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "correctAnswer": "C",
+        "answerText": "7",
+        "explanation": "(n + 8)/5 = 3, so n + 8 = 15 and n = 7."
+      },
+      {
+        "id": "supplied-algebra-machines-011",
+        "number": 11,
+        "questionText": "Bearings: A ship travels on a bearing of (2x+30)°. If the bearing is 110°, find x.",
+        "options": [
+          "35",
+          "40",
+          "45",
+          "50"
+        ],
+        "correctAnswer": "B",
+        "answerText": "40",
+        "explanation": "2x + 30 = 110, giving x = 40."
+      },
+      {
+        "id": "supplied-algebra-machines-012",
+        "number": 12,
+        "questionText": "Solve: 7x-4=45",
+        "options": [
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "correctAnswer": "B",
+        "answerText": "7",
+        "explanation": "7x − 4 = 45, so 7x = 49 and x = 7."
+      },
+      {
+        "id": "supplied-algebra-machines-013",
+        "number": 13,
+        "questionText": "The area of a square is 196 cm². Side length = x. Find x.",
+        "options": [
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        "correctAnswer": "C",
+        "answerText": "14",
+        "explanation": "The side length is √196 = 14 cm."
+      },
+      {
+        "id": "supplied-algebra-machines-014",
+        "number": 14,
+        "questionText": "Number machine: square a positive number then subtract 9. Output 40. Input?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "correctAnswer": "C",
+        "answerText": "7",
+        "explanation": "For a positive input, x² − 9 = 40 gives x² = 49 and x = 7."
+      },
+      {
+        "id": "supplied-algebra-machines-015",
+        "number": 15,
+        "questionText": "Solve: 2(x+4)=3x-5",
+        "options": [
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        "correctAnswer": "C",
+        "answerText": "13",
+        "explanation": "2x + 8 = 3x − 5, so x = 13."
+      },
+      {
+        "id": "supplied-algebra-machines-016",
+        "number": 16,
+        "questionText": "Interior angle of a regular polygon is (10x+20)°. If angle = 140°, find x.",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "correctAnswer": "C",
+        "answerText": "12",
+        "explanation": "10x + 20 = 140, so x = 12."
+      },
+      {
+        "id": "supplied-algebra-machines-017",
+        "number": 17,
+        "questionText": "A concert ticket costs £x. Three tickets and a £12 fee cost £87. Find x.",
+        "options": [
+          "23",
+          "24",
+          "25",
+          "26"
+        ],
+        "correctAnswer": "C",
+        "answerText": "25",
+        "explanation": "3x + 12 = 87, so each ticket costs £25."
+      },
+      {
+        "id": "supplied-algebra-machines-018",
+        "number": 18,
+        "questionText": "Number machine: multiply by 3, add 1, divide by 2. Output 8. Input?",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "correctAnswer": "B",
+        "answerText": "5",
+        "explanation": "(3n + 1)/2 = 8 gives 3n + 1 = 16, so n = 5."
+      },
+      {
+        "id": "supplied-algebra-machines-019",
+        "number": 19,
+        "questionText": "Solve: 4x+9=3x+21",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "correctAnswer": "C",
+        "answerText": "12",
+        "explanation": "4x + 9 = 3x + 21, so x = 12."
+      },
+      {
+        "id": "supplied-algebra-machines-020",
+        "number": 20,
+        "questionText": "A right triangle has legs x and 6. If x=8, what is its perimeter?",
+        "options": [
+          "24",
+          "30",
+          "32",
+          "34"
+        ],
+        "correctAnswer": "A",
+        "answerText": "24",
+        "explanation": "The legs are 6 cm and 8 cm; the hypotenuse is 10 cm, so the perimeter is 24 cm."
+      },
+      {
+        "id": "supplied-algebra-machines-021",
+        "number": 21,
+        "questionText": "Solve: 9-2x=-7",
+        "options": [
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "correctAnswer": "B",
+        "answerText": "8",
+        "explanation": "9 − 2x = −7 gives −2x = −16, so x = 8."
+      },
+      {
+        "id": "supplied-algebra-machines-022",
+        "number": 22,
+        "questionText": "Number machine: subtract 4 then cube. Output 216. Input?",
+        "options": [
+          "8",
+          "9",
+          "10",
+          "11"
+        ],
+        "correctAnswer": "C",
+        "answerText": "10",
+        "explanation": "(n − 4)³ = 216, so n − 4 = 6 and n = 10."
+      },
+      {
+        "id": "supplied-algebra-machines-023",
+        "number": 23,
+        "questionText": "A train travels at x km/h for 4 hours and covers 320 km. Find x.",
+        "options": [
+          "60",
+          "70",
+          "80",
+          "90"
+        ],
+        "correctAnswer": "C",
+        "answerText": "80",
+        "explanation": "Speed = distance ÷ time = 320 ÷ 4 = 80 km/h."
+      },
+      {
+        "id": "supplied-algebra-machines-024",
+        "number": 24,
+        "questionText": "Solve: 3(x-2)+4=16",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "correctAnswer": "C",
+        "answerText": "6",
+        "explanation": "3(x − 2) + 4 = 16 simplifies to 3x − 2 = 16, so x = 6."
+      },
+      {
+        "id": "supplied-algebra-machines-025",
+        "number": 25,
+        "questionText": "Bearings: A direction is (5x−20)°. If the bearing is 180°, x=?",
+        "options": [
+          "36",
+          "38",
+          "40",
+          "42"
+        ],
+        "correctAnswer": "C",
+        "answerText": "40",
+        "explanation": "5x − 20 = 180, so x = 40."
+      },
+      {
+        "id": "supplied-algebra-machines-026",
+        "number": 26,
+        "questionText": "Number machine: halve a number and add 9. Output 21. Input?",
+        "options": [
+          "22",
+          "24",
+          "26",
+          "28"
+        ],
+        "correctAnswer": "B",
+        "answerText": "24",
+        "explanation": "n/2 + 9 = 21, so n/2 = 12 and n = 24."
+      },
+      {
+        "id": "supplied-algebra-machines-027",
+        "number": 27,
+        "questionText": "Two angles are equal and sum to (6x+12)°. Each angle is 48°. Find x.",
+        "options": [
+          "12",
+          "14",
+          "16",
+          "18"
+        ],
+        "correctAnswer": "B",
+        "answerText": "14",
+        "explanation": "The equal angles total 96°: 6x + 12 = 96, giving x = 14."
+      },
+      {
+        "id": "supplied-algebra-machines-028",
+        "number": 28,
+        "questionText": "Solve: (x+5)/3 = 9",
+        "options": [
+          "20",
+          "21",
+          "22",
+          "23"
+        ],
+        "correctAnswer": "C",
+        "answerText": "22",
+        "explanation": "(x + 5)/3 = 9 gives x + 5 = 27, so x = 22."
+      },
+      {
+        "id": "supplied-algebra-machines-029",
+        "number": 29,
+        "questionText": "A gym charges £15 joining fee and £x per month. Total after 6 months is £99. Find x.",
+        "options": [
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        "correctAnswer": "C",
+        "answerText": "14",
+        "explanation": "15 + 6x = 99, so the monthly fee is £14."
+      },
+      {
+        "id": "supplied-algebra-machines-030",
+        "number": 30,
+        "questionText": "Number machine: multiply by 5, subtract 10, then divide by 3. Output 20. Input?",
+        "options": [
+          "12",
+          "13",
+          "14",
+          "16"
+        ],
+        "correctAnswer": "C",
+        "answerText": "14",
+        "explanation": "(5n − 10)/3 = 20 gives 5n = 70, so n = 14."
+      }
+    ]
+  },
+  {
+    "id": "supplied-fractions-decimals",
+    "title": "Fractions and Decimals: Mind Traps",
+    "description": "30 careful-thinking questions on fractions, decimals and equivalent values.",
+    "subject": "MATHS",
+    "topicSlug": "fractions-decimals",
+    "difficulty": "MEDIUM",
+    "timeLimitMinutes": 30,
+    "source": "Fractions_and_Decimals_Mind_Traps_30Q.pdf",
+    "questions": [
+      {
+        "id": "supplied-fractions-decimals-001",
+        "number": 1,
+        "questionText": "Which is greater?",
+        "options": [
+          "0.49",
+          "4/9",
+          "0.444",
+          "44%"
+        ],
+        "correctAnswer": "A",
+        "answerText": "0.49",
+        "explanation": "4/9 is about 0.444 and 44% is 0.44, so 0.49 is greatest."
+      },
+      {
+        "id": "supplied-fractions-decimals-002",
+        "number": 2,
+        "questionText": "0.125 is equivalent to:",
+        "options": [
+          "1/6",
+          "1/7",
+          "1/8",
+          "1/9"
+        ],
+        "correctAnswer": "C",
+        "answerText": "1/8",
+        "explanation": "0.125 = 125/1000 = 1/8."
+      },
+      {
+        "id": "supplied-fractions-decimals-003",
+        "number": 3,
+        "questionText": "What is 3/4 of 0.8?",
+        "options": [
+          "0.5",
+          "0.6",
+          "0.7",
+          "0.8"
+        ],
+        "correctAnswer": "B",
+        "answerText": "0.6",
+        "explanation": "0.8 × 3/4 = 0.6."
+      },
+      {
+        "id": "supplied-fractions-decimals-004",
+        "number": 4,
+        "questionText": "Which fraction is closest to 0.33?",
+        "options": [
+          "1/2",
+          "1/4",
+          "1/3",
+          "2/5"
+        ],
+        "correctAnswer": "C",
+        "answerText": "1/3",
+        "explanation": "1/3 is about 0.333, closest to 0.33."
+      },
+      {
+        "id": "supplied-fractions-decimals-005",
+        "number": 5,
+        "questionText": "0.07 × 100 = ?",
+        "options": [
+          "0.7",
+          "7",
+          "70",
+          "700"
+        ],
+        "correctAnswer": "B",
+        "answerText": "7",
+        "explanation": "Multiplying by 100 moves the decimal two places: 0.07 × 100 = 7."
+      },
+      {
+        "id": "supplied-fractions-decimals-006",
+        "number": 6,
+        "questionText": "Which is smallest?",
+        "options": [
+          "0.505",
+          "0.55",
+          "0.5005",
+          "0.504"
+        ],
+        "correctAnswer": "C",
+        "answerText": "0.5005",
+        "explanation": "0.5005 is less than 0.505, 0.55, and 0.504."
+      },
+      {
+        "id": "supplied-fractions-decimals-007",
+        "number": 7,
+        "questionText": "5/8 as a decimal is:",
+        "options": [
+          "0.625",
+          "0.652",
+          "0.685",
+          "0.725"
+        ],
+        "correctAnswer": "A",
+        "answerText": "0.625",
+        "explanation": "5 ÷ 8 = 0.625."
+      },
+      {
+        "id": "supplied-fractions-decimals-008",
+        "number": 8,
+        "questionText": "What is 1.2 ÷ 0.1?",
+        "options": [
+          "0.12",
+          "1.2",
+          "12",
+          "120"
+        ],
+        "correctAnswer": "C",
+        "answerText": "12",
+        "explanation": "1.2 ÷ 0.1 = 12."
+      },
+      {
+        "id": "supplied-fractions-decimals-009",
+        "number": 9,
+        "questionText": "Which fraction is greater than 3/5?",
+        "options": [
+          "5/9",
+          "7/12",
+          "13/20",
+          "1/2"
+        ],
+        "correctAnswer": "C",
+        "answerText": "13/20",
+        "explanation": "13/20 = 0.65, which is greater than 3/5 = 0.6."
+      },
+      {
+        "id": "supplied-fractions-decimals-010",
+        "number": 10,
+        "questionText": "0.999 is how much less than 1?",
+        "options": [
+          "0.1",
+          "0.01",
+          "0.001",
+          "0.0001"
+        ],
+        "correctAnswer": "C",
+        "answerText": "0.001",
+        "explanation": "1 − 0.999 = 0.001."
+      },
+      {
+        "id": "supplied-fractions-decimals-011",
+        "number": 11,
+        "questionText": "2/3 + 1/6 = ?",
+        "options": [
+          "3/9",
+          "4/6",
+          "5/6",
+          "1"
+        ],
+        "correctAnswer": "C",
+        "answerText": "5/6",
+        "explanation": "2/3 + 1/6 = 4/6 + 1/6 = 5/6."
+      },
+      {
+        "id": "supplied-fractions-decimals-012",
+        "number": 12,
+        "questionText": "0.4 × 0.4 = ?",
+        "options": [
+          "0.16",
+          "1.6",
+          "0.8",
+          "0.04"
+        ],
+        "correctAnswer": "A",
+        "answerText": "0.16",
+        "explanation": "4 tenths × 4 tenths = 16 hundredths, or 0.16."
+      },
+      {
+        "id": "supplied-fractions-decimals-013",
+        "number": 13,
+        "questionText": "Which is equal to 25%?",
+        "options": [
+          "1/2",
+          "1/5",
+          "1/4",
+          "3/4"
+        ],
+        "correctAnswer": "C",
+        "answerText": "1/4",
+        "explanation": "25% = 25/100 = 1/4."
+      },
+      {
+        "id": "supplied-fractions-decimals-014",
+        "number": 14,
+        "questionText": "A number increases from 0.25 to 0.5. It has:",
+        "options": [
+          "Doubled",
+          "Tripled",
+          "Quadrupled",
+          "Increased by 25%"
+        ],
+        "correctAnswer": "A",
+        "answerText": "Doubled",
+        "explanation": "0.5 is twice 0.25, so the number doubled."
+      },
+      {
+        "id": "supplied-fractions-decimals-015",
+        "number": 15,
+        "questionText": "7/20 as a decimal is:",
+        "options": [
+          "0.35",
+          "0.75",
+          "0.28",
+          "0.07"
+        ],
+        "correctAnswer": "A",
+        "answerText": "0.35",
+        "explanation": "7/20 = 35/100 = 0.35."
+      },
+      {
+        "id": "supplied-fractions-decimals-016",
+        "number": 16,
+        "questionText": "Which is largest?",
+        "options": [
+          "0.707",
+          "70.6%",
+          "7/10",
+          "0.7007"
+        ],
+        "correctAnswer": "A",
+        "answerText": "0.707",
+        "explanation": "0.707 is greater than 70.6% = 0.706, 0.7, and 0.7007."
+      },
+      {
+        "id": "supplied-fractions-decimals-017",
+        "number": 17,
+        "questionText": "1/2 ÷ 1/4 = ?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correctAnswer": "B",
+        "answerText": "2",
+        "explanation": "Dividing by 1/4 is multiplying by 4: 1/2 × 4 = 2."
+      },
+      {
+        "id": "supplied-fractions-decimals-018",
+        "number": 18,
+        "questionText": "0.03 ÷ 0.01 = ?",
+        "options": [
+          "0.3",
+          "3",
+          "30",
+          "300"
+        ],
+        "correctAnswer": "B",
+        "answerText": "3",
+        "explanation": "0.03 ÷ 0.01 = 3."
+      },
+      {
+        "id": "supplied-fractions-decimals-019",
+        "number": 19,
+        "questionText": "What is 0.375 as a fraction?",
+        "options": [
+          "3/8",
+          "3/10",
+          "5/8",
+          "7/16"
+        ],
+        "correctAnswer": "A",
+        "answerText": "3/8",
+        "explanation": "0.375 = 375/1000 = 3/8 after simplifying."
+      },
+      {
+        "id": "supplied-fractions-decimals-020",
+        "number": 20,
+        "questionText": "Which fraction equals 0.2?",
+        "options": [
+          "1/2",
+          "1/4",
+          "1/5",
+          "2/5"
+        ],
+        "correctAnswer": "C",
+        "answerText": "1/5",
+        "explanation": "0.2 = 2/10 = 1/5."
+      },
+      {
+        "id": "supplied-fractions-decimals-021",
+        "number": 21,
+        "questionText": "0.48 + 0.052 = ?",
+        "options": [
+          "0.532",
+          "0.52",
+          "0.482",
+          "5.32"
+        ],
+        "correctAnswer": "A",
+        "answerText": "0.532",
+        "explanation": "0.480 + 0.052 = 0.532."
+      },
+      {
+        "id": "supplied-fractions-decimals-022",
+        "number": 22,
+        "questionText": "Which is nearest to 1?",
+        "options": [
+          "9/10",
+          "0.99",
+          "99/101",
+          "0.98"
+        ],
+        "correctAnswer": "B",
+        "answerText": "0.99",
+        "explanation": "0.99 is 0.01 from 1; the other choices are farther away."
+      },
+      {
+        "id": "supplied-fractions-decimals-023",
+        "number": 23,
+        "questionText": "3/5 of 250 = ?",
+        "options": [
+          "120",
+          "130",
+          "140",
+          "150"
+        ],
+        "correctAnswer": "D",
+        "answerText": "150",
+        "explanation": "250 × 3/5 = 50 × 3 = 150."
+      },
+      {
+        "id": "supplied-fractions-decimals-024",
+        "number": 24,
+        "questionText": "What is 0.001 × 1000?",
+        "options": [
+          "0.001",
+          "0.01",
+          "1",
+          "10"
+        ],
+        "correctAnswer": "C",
+        "answerText": "1",
+        "explanation": "0.001 × 1000 = 1."
+      },
+      {
+        "id": "supplied-fractions-decimals-025",
+        "number": 25,
+        "questionText": "Which is not equivalent to 1/2?",
+        "options": [
+          "5/10",
+          "50/100",
+          "6/12",
+          "4/10"
+        ],
+        "correctAnswer": "D",
+        "answerText": "4/10",
+        "explanation": "4/10 = 0.4, so it is not equal to 1/2."
+      },
+      {
+        "id": "supplied-fractions-decimals-026",
+        "number": 26,
+        "questionText": "1.25 + 3/4 = ?",
+        "options": [
+          "1.75",
+          "2.0",
+          "2.25",
+          "2.5"
+        ],
+        "correctAnswer": "B",
+        "answerText": "2.0",
+        "explanation": "3/4 = 0.75; 1.25 + 0.75 = 2.0."
+      },
+      {
+        "id": "supplied-fractions-decimals-027",
+        "number": 27,
+        "questionText": "Which decimal is exactly halfway between 0.4 and 0.5?",
+        "options": [
+          "0.44",
+          "0.445",
+          "0.45",
+          "0.455"
+        ],
+        "correctAnswer": "C",
+        "answerText": "0.45",
+        "explanation": "The midpoint is (0.4 + 0.5) ÷ 2 = 0.45."
+      },
+      {
+        "id": "supplied-fractions-decimals-028",
+        "number": 28,
+        "questionText": "5/6 - 1/3 = ?",
+        "options": [
+          "1/2",
+          "2/3",
+          "1/3",
+          "1/6"
+        ],
+        "correctAnswer": "A",
+        "answerText": "1/2",
+        "explanation": "5/6 − 1/3 = 5/6 − 2/6 = 1/2."
+      },
+      {
+        "id": "supplied-fractions-decimals-029",
+        "number": 29,
+        "questionText": "0.008 written as a fraction in simplest form:",
+        "options": [
+          "8/100",
+          "8/1000",
+          "1/125",
+          "1/25"
+        ],
+        "correctAnswer": "C",
+        "answerText": "1/125",
+        "explanation": "0.008 = 8/1000; dividing top and bottom by 8 gives 1/125."
+      },
+      {
+        "id": "supplied-fractions-decimals-030",
+        "number": 30,
+        "questionText": "Which statement is true?",
+        "options": [
+          "0.2>1/4",
+          "0.75<3/4",
+          "0.125=1/8",
+          "0.6=2/5"
+        ],
+        "correctAnswer": "C",
+        "answerText": "0.125=1/8",
+        "explanation": "0.125 and 1/8 both equal one eighth."
+      }
+    ]
+  },
+  {
+    "id": "supplied-ratios-percentages",
+    "title": "Ratios and Percentages: Mind Traps",
+    "description": "30 questions on ratio reasoning and percentage change.",
+    "subject": "MATHS",
+    "topicSlug": "percentages",
+    "difficulty": "MEDIUM",
+    "timeLimitMinutes": 30,
+    "source": "Ratios_and_Percentages_Mind_Traps_30Q.pdf",
+    "questions": [
+      {
+        "id": "supplied-ratios-percentages-001",
+        "number": 1,
+        "questionText": "A ratio is 3:5. If the total is 56, what is the larger part?",
+        "options": [
+          "21",
+          "35",
+          "40",
+          "42"
+        ],
+        "correctAnswer": "B",
+        "answerText": "35",
+        "explanation": "There are 8 ratio parts; 56 ÷ 8 = 7 per part, so the larger share is 5 × 7 = 35."
+      },
+      {
+        "id": "supplied-ratios-percentages-002",
+        "number": 2,
+        "questionText": "Increase £80 by 25%.",
+        "options": [
+          "£95",
+          "£100",
+          "£105",
+          "£120"
+        ],
+        "correctAnswer": "B",
+        "answerText": "£100",
+        "explanation": "25% of £80 is £20; £80 + £20 = £100."
+      },
+      {
+        "id": "supplied-ratios-percentages-003",
+        "number": 3,
+        "questionText": "What is 15% of 240?",
+        "options": [
+          "24",
+          "30",
+          "36",
+          "40"
+        ],
+        "correctAnswer": "C",
+        "answerText": "36",
+        "explanation": "0.15 × 240 = 36."
+      },
+      {
+        "id": "supplied-ratios-percentages-004",
+        "number": 4,
+        "questionText": "A shirt costs £50 after a 20% discount. Original price?",
+        "options": [
+          "£60",
+          "£62.50",
+          "£65",
+          "£70"
+        ],
+        "correctAnswer": "B",
+        "answerText": "£62.50",
+        "explanation": "£50 is 80% of the original price, so £50 ÷ 0.8 = £62.50."
+      },
+      {
+        "id": "supplied-ratios-percentages-005",
+        "number": 5,
+        "questionText": "Ratio 2:7. Total = 81. Smaller part?",
+        "options": [
+          "18",
+          "20",
+          "22",
+          "24"
+        ],
+        "correctAnswer": "A",
+        "answerText": "18",
+        "explanation": "There are 9 parts; 81 ÷ 9 = 9 per part, so the smaller share is 18."
+      },
+      {
+        "id": "supplied-ratios-percentages-006",
+        "number": 6,
+        "questionText": "A number increases from 200 to 250. Percentage increase?",
+        "options": [
+          "20%",
+          "25%",
+          "30%",
+          "50%"
+        ],
+        "correctAnswer": "B",
+        "answerText": "25%",
+        "explanation": "The increase is 50; 50 ÷ 200 = 25%."
+      },
+      {
+        "id": "supplied-ratios-percentages-007",
+        "number": 7,
+        "questionText": "Boys:girls = 4:5. There are 35 girls. How many boys?",
+        "options": [
+          "24",
+          "28",
+          "30",
+          "32"
+        ],
+        "correctAnswer": "B",
+        "answerText": "28",
+        "explanation": "With 35 girls, each of the 5 ratio parts is 7; boys = 4 × 7 = 28."
+      },
+      {
+        "id": "supplied-ratios-percentages-008",
+        "number": 8,
+        "questionText": "Decrease 360 by 15%.",
+        "options": [
+          "294",
+          "300",
+          "306",
+          "315"
+        ],
+        "correctAnswer": "C",
+        "answerText": "306",
+        "explanation": "15% of 360 is 54; 360 − 54 = 306."
+      },
+      {
+        "id": "supplied-ratios-percentages-009",
+        "number": 9,
+        "questionText": "What is 125% of 64?",
+        "options": [
+          "70",
+          "75",
+          "80",
+          "85"
+        ],
+        "correctAnswer": "C",
+        "answerText": "80",
+        "explanation": "125% of 64 is 64 + 16 = 80."
+      },
+      {
+        "id": "supplied-ratios-percentages-010",
+        "number": 10,
+        "questionText": "Ratio 5:3 simplified from?",
+        "options": [
+          "20:12",
+          "25:10",
+          "30:24",
+          "15:12"
+        ],
+        "correctAnswer": "A",
+        "answerText": "20:12",
+        "explanation": "20:12 simplifies by dividing both parts by 4, giving 5:3."
+      },
+      {
+        "id": "supplied-ratios-percentages-011",
+        "number": 11,
+        "questionText": "A value falls from 500 to 400. Percentage decrease?",
+        "options": [
+          "10%",
+          "15%",
+          "20%",
+          "25%"
+        ],
+        "correctAnswer": "C",
+        "answerText": "20%",
+        "explanation": "The decrease is 100; 100 ÷ 500 = 20%."
+      },
+      {
+        "id": "supplied-ratios-percentages-012",
+        "number": 12,
+        "questionText": "40% of a number is 72. The number is?",
+        "options": [
+          "180",
+          "160",
+          "140",
+          "120"
+        ],
+        "correctAnswer": "A",
+        "answerText": "180",
+        "explanation": "If 40% is 72, the whole is 72 ÷ 0.4 = 180."
+      },
+      {
+        "id": "supplied-ratios-percentages-013",
+        "number": 13,
+        "questionText": "Red:blue = 7:9. Total marbles = 128. Blue marbles?",
+        "options": [
+          "70",
+          "72",
+          "74",
+          "76"
+        ],
+        "correctAnswer": "B",
+        "answerText": "72",
+        "explanation": "There are 16 parts; 128 ÷ 16 = 8 per part, so blue = 9 × 8 = 72."
+      },
+      {
+        "id": "supplied-ratios-percentages-014",
+        "number": 14,
+        "questionText": "Increase by 10%, then by 10% again. Net increase?",
+        "options": [
+          "20%",
+          "21%",
+          "19%",
+          "22%"
+        ],
+        "correctAnswer": "B",
+        "answerText": "21%",
+        "explanation": "Two successive increases give 1.1 × 1.1 = 1.21, a net increase of 21%."
+      },
+      {
+        "id": "supplied-ratios-percentages-015",
+        "number": 15,
+        "questionText": "25 is what percent of 80?",
+        "options": [
+          "30%",
+          "31.25%",
+          "32%",
+          "35%"
+        ],
+        "correctAnswer": "B",
+        "answerText": "31.25%",
+        "explanation": "25 ÷ 80 = 0.3125 = 31.25%."
+      },
+      {
+        "id": "supplied-ratios-percentages-016",
+        "number": 16,
+        "questionText": "Ratio 8:5. Larger part is 64. Smaller part?",
+        "options": [
+          "35",
+          "40",
+          "45",
+          "50"
+        ],
+        "correctAnswer": "B",
+        "answerText": "40",
+        "explanation": "64 ÷ 8 = 8 per part; the smaller share is 5 × 8 = 40."
+      },
+      {
+        "id": "supplied-ratios-percentages-017",
+        "number": 17,
+        "questionText": "A £200 item is reduced by 30%. New price?",
+        "options": [
+          "£120",
+          "£130",
+          "£140",
+          "£150"
+        ],
+        "correctAnswer": "C",
+        "answerText": "£140",
+        "explanation": "After a 30% reduction, 70% remains: 0.7 × £200 = £140."
+      },
+      {
+        "id": "supplied-ratios-percentages-018",
+        "number": 18,
+        "questionText": "What is 0.5% of 800?",
+        "options": [
+          "2",
+          "4",
+          "8",
+          "16"
+        ],
+        "correctAnswer": "B",
+        "answerText": "4",
+        "explanation": "0.5% = 0.005; 0.005 × 800 = 4."
+      },
+      {
+        "id": "supplied-ratios-percentages-019",
+        "number": 19,
+        "questionText": "The ratio 12:18 equals?",
+        "options": [
+          "2:3",
+          "3:4",
+          "4:5",
+          "5:6"
+        ],
+        "correctAnswer": "A",
+        "answerText": "2:3",
+        "explanation": "Divide 12:18 by 6 to get 2:3."
+      },
+      {
+        "id": "supplied-ratios-percentages-020",
+        "number": 20,
+        "questionText": "A quantity doubles. Percentage increase?",
+        "options": [
+          "50%",
+          "100%",
+          "150%",
+          "200%"
+        ],
+        "correctAnswer": "B",
+        "answerText": "100%",
+        "explanation": "Doubling adds one whole original amount, which is a 100% increase."
+      },
+      {
+        "id": "supplied-ratios-percentages-021",
+        "number": 21,
+        "questionText": "60% of students are girls. There are 150 students. Girls?",
+        "options": [
+          "80",
+          "85",
+          "90",
+          "95"
+        ],
+        "correctAnswer": "C",
+        "answerText": "90",
+        "explanation": "60% of 150 is 0.6 × 150 = 90."
+      },
+      {
+        "id": "supplied-ratios-percentages-022",
+        "number": 22,
+        "questionText": "A price rises from £40 to £46. Percentage increase?",
+        "options": [
+          "10%",
+          "12%",
+          "15%",
+          "20%"
+        ],
+        "correctAnswer": "C",
+        "answerText": "15%",
+        "explanation": "The rise is £6; £6 ÷ £40 = 15%."
+      },
+      {
+        "id": "supplied-ratios-percentages-023",
+        "number": 23,
+        "questionText": "Ratio 9:11. Total = 220. Smaller share?",
+        "options": [
+          "99",
+          "100",
+          "110",
+          "121"
+        ],
+        "correctAnswer": "A",
+        "answerText": "99",
+        "explanation": "There are 20 parts; 220 ÷ 20 = 11, so the smaller share is 9 × 11 = 99."
+      },
+      {
+        "id": "supplied-ratios-percentages-024",
+        "number": 24,
+        "questionText": "After a 20% reduction, a value is 96. Original value?",
+        "options": [
+          "110",
+          "115",
+          "120",
+          "125"
+        ],
+        "correctAnswer": "C",
+        "answerText": "120",
+        "explanation": "96 is 80% of the original, so 96 ÷ 0.8 = 120."
+      },
+      {
+        "id": "supplied-ratios-percentages-025",
+        "number": 25,
+        "questionText": "What is 75% of 84?",
+        "options": [
+          "60",
+          "62",
+          "63",
+          "64"
+        ],
+        "correctAnswer": "C",
+        "answerText": "63",
+        "explanation": "75% is three quarters; 84 ÷ 4 × 3 = 63."
+      },
+      {
+        "id": "supplied-ratios-percentages-026",
+        "number": 26,
+        "questionText": "A number is increased by 50% then decreased by 50%. Result compared with original?",
+        "options": [
+          "Same",
+          "25% less",
+          "50% less",
+          "75% more"
+        ],
+        "correctAnswer": "B",
+        "answerText": "25% less",
+        "explanation": "1.5 × 0.5 = 0.75, so the result is 25% below the original."
+      },
+      {
+        "id": "supplied-ratios-percentages-027",
+        "number": 27,
+        "questionText": "A:B=3:4 and B=28. A=?",
+        "options": [
+          "18",
+          "20",
+          "21",
+          "24"
+        ],
+        "correctAnswer": "C",
+        "answerText": "21",
+        "explanation": "B is 4 parts and equals 28, so each part is 7; A = 3 × 7 = 21."
+      },
+      {
+        "id": "supplied-ratios-percentages-028",
+        "number": 28,
+        "questionText": "18 is 120% of what number?",
+        "options": [
+          "12",
+          "15",
+          "18",
+          "20"
+        ],
+        "correctAnswer": "B",
+        "answerText": "15",
+        "explanation": "18 ÷ 1.2 = 15."
+      },
+      {
+        "id": "supplied-ratios-percentages-029",
+        "number": 29,
+        "questionText": "Green:red=5:7. Total=144. Green=?",
+        "options": [
+          "55",
+          "60",
+          "65",
+          "70"
+        ],
+        "correctAnswer": "B",
+        "answerText": "60",
+        "explanation": "There are 12 parts; 144 ÷ 12 = 12, so green = 5 × 12 = 60."
+      },
+      {
+        "id": "supplied-ratios-percentages-030",
+        "number": 30,
+        "questionText": "Success rate rises from 70% to 84%. Relative increase?",
+        "options": [
+          "14%",
+          "18%",
+          "20%",
+          "24%"
+        ],
+        "correctAnswer": "C",
+        "answerText": "20%",
+        "explanation": "The rise is 14 percentage points; 14 ÷ 70 = 20% relative increase."
+      }
+    ]
   }
 ];
