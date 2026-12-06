@@ -91,6 +91,7 @@ model User {
   lastName       String
   role           Role
   avatarUrl      String?
+  notificationPreferences Json?
   createdAt      DateTime           @default(now())
   updatedAt      DateTime           @updatedAt
   subscription   Subscription?
