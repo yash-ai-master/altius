@@ -8,7 +8,8 @@ Altius is a Next.js learning platform for 11+ and Year 6 SATs preparation. This 
 2. Open a terminal in this folder and run `npm install`.
 3. Copy `.env.example` to `.env.local` and fill in the values for your own database and services. Never commit `.env.local`.
 4. Set up the database schema with `npx prisma db push`.
-5. Start the app with `npm run dev -- --port 3001` and open `http://localhost:3001`.
+5. Load the curated maths practice sets with `npm run db:seed:questions`.
+6. Start the app with `npm run dev -- --port 3001` and open `http://localhost:3001`.
 
 The app uses Prisma/PostgreSQL, NextAuth, Stripe, and GoCardless. The relevant credentials are not included in this repository. Create or obtain your own service credentials and add them only to `.env.local` locally or to Vercel Environment Variables for a deployment.
 
@@ -18,8 +19,9 @@ The app uses Prisma/PostgreSQL, NextAuth, Stripe, and GoCardless. The relevant c
 - `npm run build` — production build
 - `npm run lint` — lint source files
 - `npx prisma db push` — apply the Prisma schema to the configured database
+- `npm run db:seed:questions` — safely add or refresh the supplied practice sets
 
-The current snapshot reflects the requested removal of the old question bank. It does not include the old downloaded exam PDFs or a replacement question set. Review the question data and database seed before running any seed command.
+The curated question sets include number operations and place value, hard number sequences, and factors and multiples. The question seeder only upserts these sets; it does not clear questions, attempts, or saved answers.
 
 ## Project map
 
