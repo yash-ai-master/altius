@@ -2474,5 +2474,1301 @@ export const SUPPLIED_QUESTION_SETS: SuppliedQuestionSet[] = [
         "explanation": "The rise is 14 percentage points; 14 ÷ 70 = 20% relative increase."
       }
     ]
+  },
+  {
+    "id": "supplied-dates-time",
+    "title": "Dates, Time and Timetables: Minefield",
+    "description": "30 questions on elapsed time, dates, timetables and speed.",
+    "subject": "MATHS",
+    "topicSlug": "dates-time",
+    "difficulty": "MEDIUM",
+    "timeLimitMinutes": 30,
+    "source": "Dates_Time_Timetables_Minefield_30Q.pdf",
+    "questions": [
+      {
+        "id": "supplied-dates-time-001",
+        "number": 1,
+        "questionText": "A train leaves at 22:48 on 28 February and arrives 3 h 37 min later. What is the arrival time?",
+        "options": [
+          "01:25",
+          "02:25",
+          "02:15",
+          "01:35"
+        ],
+        "correctAnswer": "B",
+        "answerText": "02:25",
+        "explanation": "22:48 plus 3 hours 37 minutes is 02:25 the following day."
+      },
+      {
+        "id": "supplied-dates-time-002",
+        "number": 2,
+        "questionText": "How many days are there from 27 March to 6 May?",
+        "options": [
+          "39",
+          "40",
+          "41",
+          "42"
+        ],
+        "correctAnswer": "B",
+        "answerText": "40",
+        "explanation": "Counting elapsed days from 27 March to 6 May gives 40 days."
+      },
+      {
+        "id": "supplied-dates-time-003",
+        "number": 3,
+        "questionText": "A flight departs at 23:55 and lasts 8 h 20 min. Arrival time?",
+        "options": [
+          "08:15",
+          "08:05",
+          "07:15",
+          "07:55"
+        ],
+        "correctAnswer": "A",
+        "answerText": "08:15",
+        "explanation": "23:55 plus 8 hours 20 minutes is 08:15 the next day."
+      },
+      {
+        "id": "supplied-dates-time-004",
+        "number": 4,
+        "questionText": "How many minutes from 21:47 to 00:13 next day?",
+        "options": [
+          "136",
+          "146",
+          "156",
+          "166"
+        ],
+        "correctAnswer": "B",
+        "answerText": "146",
+        "explanation": "From 21:47 to midnight is 133 minutes; add 13 minutes to get 146."
+      },
+      {
+        "id": "supplied-dates-time-005",
+        "number": 5,
+        "questionText": "A journey starts 14:35 and ends 17:08. Duration?",
+        "options": [
+          "2h23m",
+          "2h33m",
+          "2h43m",
+          "2h53m"
+        ],
+        "correctAnswer": "B",
+        "answerText": "2h33m",
+        "explanation": "14:35 to 17:08 is 2 hours 33 minutes."
+      },
+      {
+        "id": "supplied-dates-time-006",
+        "number": 6,
+        "questionText": "What date is 45 days after 18 November?",
+        "options": [
+          "1 Jan",
+          "2 Jan",
+          "3 Jan",
+          "4 Jan"
+        ],
+        "correctAnswer": "B",
+        "answerText": "2 Jan",
+        "explanation": "There are 12 days to 30 November and 31 days in December; 2 more days gives 2 January."
+      },
+      {
+        "id": "supplied-dates-time-007",
+        "number": 7,
+        "questionText": "A bus leaves every 17 minutes. If 09:58 is the first bus, when does the 5th bus leave?",
+        "options": [
+          "11:06",
+          "11:03",
+          "11:07",
+          "11:08"
+        ],
+        "correctAnswer": "A",
+        "answerText": "11:06",
+        "explanation": "Counting 09:58 as the first bus, four 17-minute intervals reach 11:06."
+      },
+      {
+        "id": "supplied-dates-time-008",
+        "number": 8,
+        "questionText": "How many seconds are there in 2 h 35 min?",
+        "options": [
+          "9300",
+          "9200",
+          "9100",
+          "9400"
+        ],
+        "correctAnswer": "A",
+        "answerText": "9300",
+        "explanation": "2 hours 35 minutes is 155 minutes; 155 × 60 = 9,300 seconds."
+      },
+      {
+        "id": "supplied-dates-time-009",
+        "number": 9,
+        "questionText": "A timetable shows arrival 13:47 and departure 14:09. Stop length?",
+        "options": [
+          "20 min",
+          "21 min",
+          "22 min",
+          "23 min"
+        ],
+        "correctAnswer": "C",
+        "answerText": "22 min",
+        "explanation": "14:09 minus 13:47 is 22 minutes."
+      },
+      {
+        "id": "supplied-dates-time-010",
+        "number": 10,
+        "questionText": "A train travels 186 miles in 3 h 52 min. Approx average speed?",
+        "options": [
+          "46 mph",
+          "48 mph",
+          "50 mph",
+          "52 mph"
+        ],
+        "correctAnswer": "B",
+        "answerText": "48 mph",
+        "explanation": "3 hours 52 minutes is about 3.87 hours; 186 ÷ 3.87 is about 48 mph."
+      },
+      {
+        "id": "supplied-dates-time-011",
+        "number": 11,
+        "questionText": "How many days from 14 January to 28 February in a non-leap year?",
+        "options": [
+          "44",
+          "45",
+          "46",
+          "47"
+        ],
+        "correctAnswer": "B",
+        "answerText": "45",
+        "explanation": "There are 17 days from 14 January to 31 January, then 28 more to 28 February: 45."
+      },
+      {
+        "id": "supplied-dates-time-012",
+        "number": 12,
+        "questionText": "What time was it 7 h 58 min before 06:12?",
+        "options": [
+          "22:14",
+          "22:24",
+          "22:04",
+          "23:14"
+        ],
+        "correctAnswer": "A",
+        "answerText": "22:14",
+        "explanation": "06:12 minus 7 hours 58 minutes is 22:14 on the previous day."
+      },
+      {
+        "id": "supplied-dates-time-013",
+        "number": 13,
+        "questionText": "A race starts at 10:39 and lasts 2 h 46 min. Finish time?",
+        "options": [
+          "13:15",
+          "13:25",
+          "13:35",
+          "13:45"
+        ],
+        "correctAnswer": "B",
+        "answerText": "13:25",
+        "explanation": "10:39 plus 2 hours 46 minutes is 13:25."
+      },
+      {
+        "id": "supplied-dates-time-014",
+        "number": 14,
+        "questionText": "How many weeks and days are 52 days?",
+        "options": [
+          "7w2d",
+          "7w3d",
+          "7w4d",
+          "6w10d"
+        ],
+        "correctAnswer": "B",
+        "answerText": "7w3d",
+        "explanation": "52 ÷ 7 = 7 remainder 3, so it is 7 weeks and 3 days."
+      },
+      {
+        "id": "supplied-dates-time-015",
+        "number": 15,
+        "questionText": "A coach leaves London 08:42 and arrives 12:19. Journey length?",
+        "options": [
+          "3h27m",
+          "3h37m",
+          "3h47m",
+          "3h57m"
+        ],
+        "correctAnswer": "B",
+        "answerText": "3h37m",
+        "explanation": "08:42 to 12:19 is 3 hours 37 minutes."
+      },
+      {
+        "id": "supplied-dates-time-016",
+        "number": 16,
+        "questionText": "30% of a 90-minute lesson is spent on discussion. Minutes?",
+        "options": [
+          "25",
+          "27",
+          "30",
+          "33"
+        ],
+        "correctAnswer": "B",
+        "answerText": "27",
+        "explanation": "30% of 90 minutes is 0.3 × 90 = 27 minutes."
+      },
+      {
+        "id": "supplied-dates-time-017",
+        "number": 17,
+        "questionText": "A timetable journey has stops of 12, 19 and 24 min. Total stopped time?",
+        "options": [
+          "45",
+          "55",
+          "65",
+          "75"
+        ],
+        "correctAnswer": "B",
+        "answerText": "55",
+        "explanation": "12 + 19 + 24 = 55 minutes."
+      },
+      {
+        "id": "supplied-dates-time-018",
+        "number": 18,
+        "questionText": "How many hours in 3 days 18 hours?",
+        "options": [
+          "78",
+          "88",
+          "90",
+          "92"
+        ],
+        "correctAnswer": "C",
+        "answerText": "90",
+        "explanation": "3 days is 72 hours; 72 + 18 = 90 hours."
+      },
+      {
+        "id": "supplied-dates-time-019",
+        "number": 19,
+        "questionText": "A train covers 240 miles in 4 hours. Speed?",
+        "options": [
+          "50",
+          "55",
+          "60",
+          "65"
+        ],
+        "correctAnswer": "C",
+        "answerText": "60",
+        "explanation": "240 miles ÷ 4 hours = 60 mph."
+      },
+      {
+        "id": "supplied-dates-time-020",
+        "number": 20,
+        "questionText": "A ferry leaves 31 August and arrives 2 September. Trip lasts 36 h. Departure time if arrival is",
+        "options": [
+          "22:00",
+          "23:00",
+          "21:00",
+          "20:00"
+        ],
+        "correctAnswer": "A",
+        "answerText": "22:00",
+        "explanation": "10:00 on 2 September minus 36 hours is 22:00 on 31 August."
+      },
+      {
+        "id": "supplied-dates-time-021",
+        "number": 21,
+        "questionText": "How many minutes are in 2.5 hours?",
+        "options": [
+          "120",
+          "130",
+          "140",
+          "150"
+        ],
+        "correctAnswer": "D",
+        "answerText": "150",
+        "explanation": "2.5 × 60 = 150 minutes."
+      },
+      {
+        "id": "supplied-dates-time-022",
+        "number": 22,
+        "questionText": "A clock gains 3 min per day. How many minutes in 12 days?",
+        "options": [
+          "24",
+          "30",
+          "36",
+          "42"
+        ],
+        "correctAnswer": "C",
+        "answerText": "36",
+        "explanation": "3 minutes per day for 12 days is 36 minutes."
+      },
+      {
+        "id": "supplied-dates-time-023",
+        "number": 23,
+        "questionText": "How many days from 29 December to 3 February?",
+        "options": [
+          "35",
+          "36",
+          "37",
+          "38"
+        ],
+        "correctAnswer": "B",
+        "answerText": "36",
+        "explanation": "The elapsed time from 29 December to 3 February is 36 days."
+      },
+      {
+        "id": "supplied-dates-time-024",
+        "number": 24,
+        "questionText": "A train departs at 17:28 and arrives at 20:41. Average speed if distance is 177 miles?",
+        "options": [
+          "54",
+          "55",
+          "56",
+          "57"
+        ],
+        "correctAnswer": "B",
+        "answerText": "55",
+        "explanation": "17:28 to 20:41 is 3 hours 13 minutes; 177 ÷ 3.22 is about 55 mph."
+      },
+      {
+        "id": "supplied-dates-time-025",
+        "number": 25,
+        "questionText": "What date is 100 days after 22 September?",
+        "options": [
+          "30 Dec",
+          "31 Dec",
+          "1 Jan",
+          "29 Dec"
+        ],
+        "correctAnswer": "B",
+        "answerText": "31 Dec",
+        "explanation": "Counting 100 days forward from 22 September lands on 31 December."
+      },
+      {
+        "id": "supplied-dates-time-026",
+        "number": 26,
+        "questionText": "A lesson from 08:55 to 10:40 contains a 15-minute break. Teaching time?",
+        "options": [
+          "85",
+          "90",
+          "95",
+          "100"
+        ],
+        "correctAnswer": "B",
+        "answerText": "90",
+        "explanation": "08:55 to 10:40 is 105 minutes; subtract the 15-minute break to get 90."
+      },
+      {
+        "id": "supplied-dates-time-027",
+        "number": 27,
+        "questionText": "Convert 1.75 days to hours.",
+        "options": [
+          "40",
+          "41",
+          "42",
+          "43"
+        ],
+        "correctAnswer": "C",
+        "answerText": "42",
+        "explanation": "1.75 × 24 = 42 hours."
+      },
+      {
+        "id": "supplied-dates-time-028",
+        "number": 28,
+        "questionText": "If today is Wednesday, what day will it be in 100 days?",
+        "options": [
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "correctAnswer": "B",
+        "answerText": "Friday",
+        "explanation": "100 days is 2 days beyond 14 weeks; Wednesday plus 2 days is Friday."
+      },
+      {
+        "id": "supplied-dates-time-029",
+        "number": 29,
+        "questionText": "A train timetable shows 127 miles completed in 2 h 18 min. Approx speed?",
+        "options": [
+          "52",
+          "54",
+          "55",
+          "57"
+        ],
+        "correctAnswer": "C",
+        "answerText": "55",
+        "explanation": "2 hours 18 minutes is 2.3 hours; 127 ÷ 2.3 is about 55 mph."
+      },
+      {
+        "id": "supplied-dates-time-030",
+        "number": 30,
+        "questionText": "How many minutes from 23:17 on one day until 01:52 next day?",
+        "options": [
+          "145",
+          "150",
+          "155",
+          "160"
+        ],
+        "correctAnswer": "C",
+        "answerText": "155",
+        "explanation": "From 23:17 to midnight is 43 minutes; add 1 hour 52 minutes to get 155."
+      }
+    ]
+  },
+  {
+    "id": "supplied-mean-median-mode",
+    "title": "Mean, Median and Mode: Minefield",
+    "description": "30 questions on averages, medians, modes and data reasoning.",
+    "subject": "MATHS",
+    "topicSlug": "statistics",
+    "difficulty": "MEDIUM",
+    "timeLimitMinutes": 30,
+    "source": "Mean_Median_Mode_Minefield_30Q.pdf",
+    "questions": [
+      {
+        "id": "supplied-mean-median-mode-001",
+        "number": 1,
+        "questionText": "The mean of 5 numbers is 18. Four numbers are 12, 19, 21, 24. Find the fifth number.",
+        "options": [
+          "12",
+          "14",
+          "16",
+          "18"
+        ],
+        "correctAnswer": "B",
+        "answerText": "14",
+        "explanation": "Five numbers with mean 18 total 90; 90 − (12 + 19 + 21 + 24) = 14."
+      },
+      {
+        "id": "supplied-mean-median-mode-002",
+        "number": 2,
+        "questionText": "The mean of 8 numbers is 25. A ninth number is added and the mean becomes 27. Find the new",
+        "options": [
+          "41",
+          "43",
+          "45",
+          "47"
+        ],
+        "correctAnswer": "B",
+        "answerText": "43",
+        "explanation": "The first eight total 200; nine numbers with mean 27 total 243, so the new number is 43."
+      },
+      {
+        "id": "supplied-mean-median-mode-003",
+        "number": 3,
+        "questionText": "The mean of 10 numbers is 14. One number, 26, is removed. New mean?",
+        "options": [
+          "12 2/3",
+          "13",
+          "13 1/3",
+          "14"
+        ],
+        "correctAnswer": "A",
+        "answerText": "12 2/3",
+        "explanation": "The original total is 140; after removing 26, 114 ÷ 9 = 12⅔."
+      },
+      {
+        "id": "supplied-mean-median-mode-004",
+        "number": 4,
+        "questionText": "A set has mean 20. Adding a number 50 changes the mean to 23. How many numbers were",
+        "options": [
+          "8",
+          "9",
+          "10",
+          "11"
+        ],
+        "correctAnswer": "B",
+        "answerText": "9",
+        "explanation": "(20n + 50)/(n + 1) = 23 solves to n = 9."
+      },
+      {
+        "id": "supplied-mean-median-mode-005",
+        "number": 5,
+        "questionText": "Median of 3, 7, p, 12, 15 is 10. p = ?",
+        "options": [
+          "8",
+          "9",
+          "10",
+          "11"
+        ],
+        "correctAnswer": "C",
+        "answerText": "10",
+        "explanation": "For the middle of the ordered five numbers to be 10, p must be 10."
+      },
+      {
+        "id": "supplied-mean-median-mode-006",
+        "number": 6,
+        "questionText": "Which measure is most affected by an outlier?",
+        "options": [
+          "Mode",
+          "Median",
+          "Mean",
+          "Range"
+        ],
+        "correctAnswer": "C",
+        "answerText": "Mean",
+        "explanation": "An outlier changes the arithmetic mean because the mean uses every value."
+      },
+      {
+        "id": "supplied-mean-median-mode-007",
+        "number": 7,
+        "questionText": "Six numbers have mean 15. Five are 12,13,14,16,17. Sixth number?",
+        "options": [
+          "16",
+          "17",
+          "18",
+          "19"
+        ],
+        "correctAnswer": "C",
+        "answerText": "18",
+        "explanation": "Six numbers with mean 15 total 90; the five given numbers total 72, leaving 18."
+      },
+      {
+        "id": "supplied-mean-median-mode-008",
+        "number": 8,
+        "questionText": "Mode of 4,4,5,6,6,6,7,7 is?",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "correctAnswer": "C",
+        "answerText": "6",
+        "explanation": "6 appears three times, more often than any other value."
+      },
+      {
+        "id": "supplied-mean-median-mode-009",
+        "number": 9,
+        "questionText": "Median of 2,4,6,8,10,12 is?",
+        "options": [
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "correctAnswer": "B",
+        "answerText": "7",
+        "explanation": "The middle two are 6 and 8; their average is 7."
+      },
+      {
+        "id": "supplied-mean-median-mode-010",
+        "number": 10,
+        "questionText": "Mean of consecutive integers 11 to 19 is?",
+        "options": [
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "correctAnswer": "B",
+        "answerText": "15",
+        "explanation": "The mean of evenly spaced integers from 11 to 19 is the midpoint: 15."
+      },
+      {
+        "id": "supplied-mean-median-mode-011",
+        "number": 11,
+        "questionText": "A class average is 68. One extra score of 100 raises the average to 70. Original class size?",
+        "options": [
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "correctAnswer": "B",
+        "answerText": "15",
+        "explanation": "(68n + 100)/(n + 1) = 70 solves to an original class size of 15."
+      },
+      {
+        "id": "supplied-mean-median-mode-012",
+        "number": 12,
+        "questionText": "What is the median of 1,2,2,3,5,8,13?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correctAnswer": "B",
+        "answerText": "3",
+        "explanation": "The fourth value in the ordered list is 3, so the median is 3."
+      },
+      {
+        "id": "supplied-mean-median-mode-013",
+        "number": 13,
+        "questionText": "A data set has mean 30. Every value increases by 4. New mean?",
+        "options": [
+          "30",
+          "32",
+          "34",
+          "36"
+        ],
+        "correctAnswer": "C",
+        "answerText": "34",
+        "explanation": "Adding 4 to every value also adds 4 to the mean: 30 + 4 = 34."
+      },
+      {
+        "id": "supplied-mean-median-mode-014",
+        "number": 14,
+        "questionText": "A data set has median 18. Which must be true?",
+        "options": [
+          "18 is in the set",
+          "18 is the mean",
+          "Neither",
+          "Always one mode"
+        ],
+        "correctAnswer": "C",
+        "answerText": "Neither",
+        "explanation": "A median of 18 does not require 18 to be in the set or to equal the mean."
+      },
+      {
+        "id": "supplied-mean-median-mode-015",
+        "number": 15,
+        "questionText": "Mode of 2,2,3,3,4,4?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "No mode"
+        ],
+        "correctAnswer": "D",
+        "answerText": "No mode",
+        "explanation": "Each of 2, 3, and 4 appears twice, so no value occurs more often than the others."
+      },
+      {
+        "id": "supplied-mean-median-mode-016",
+        "number": 16,
+        "questionText": "Mean=12 for 4 numbers. Total?",
+        "options": [
+          "36",
+          "44",
+          "48",
+          "52"
+        ],
+        "correctAnswer": "C",
+        "answerText": "48",
+        "explanation": "Mean × count = total: 12 × 4 = 48."
+      },
+      {
+        "id": "supplied-mean-median-mode-017",
+        "number": 17,
+        "questionText": "The mean of 7 numbers is 16. Total?",
+        "options": [
+          "96",
+          "102",
+          "112",
+          "116"
+        ],
+        "correctAnswer": "C",
+        "answerText": "112",
+        "explanation": "Mean × count = total: 16 × 7 = 112."
+      },
+      {
+        "id": "supplied-mean-median-mode-018",
+        "number": 18,
+        "questionText": "Median of 5,9,11,15,x is 11. How many possible integer values of x?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "Infinite"
+        ],
+        "correctAnswer": "D",
+        "answerText": "Infinite",
+        "explanation": "Any integer x ≥ 11 keeps 11 as the middle value, so there are infinitely many."
+      },
+      {
+        "id": "supplied-mean-median-mode-019",
+        "number": 19,
+        "questionText": "Removing the largest value from a set lowers the mean. This is:",
+        "options": [
+          "Always true",
+          "Sometimes true",
+          "Never true",
+          "Only for odd sets"
+        ],
+        "correctAnswer": "B",
+        "answerText": "Sometimes true",
+        "explanation": "It can lower the mean when the largest value is above the mean, but not in every set."
+      },
+      {
+        "id": "supplied-mean-median-mode-020",
+        "number": 20,
+        "questionText": "Mean of 20 values is 40. One value was entered 20 too high. Correct mean?",
+        "options": [
+          "39",
+          "39.5",
+          "40.5",
+          "41"
+        ],
+        "correctAnswer": "A",
+        "answerText": "39",
+        "explanation": "The total is 20 × 40 = 800; correcting one entry that was 20 too high gives 780 ÷ 20 = 39."
+      },
+      {
+        "id": "supplied-mean-median-mode-021",
+        "number": 21,
+        "questionText": "The mode occurs 8 times. Total frequency 40. Percentage?",
+        "options": [
+          "15%",
+          "20%",
+          "25%",
+          "30%"
+        ],
+        "correctAnswer": "B",
+        "answerText": "20%",
+        "explanation": "8 ÷ 40 = 0.2 = 20%."
+      },
+      {
+        "id": "supplied-mean-median-mode-022",
+        "number": 22,
+        "questionText": "Median of 9 ordered values is the ___ value.",
+        "options": [
+          "4th",
+          "5th",
+          "6th",
+          "7th"
+        ],
+        "correctAnswer": "B",
+        "answerText": "5th",
+        "explanation": "With nine ordered values, the fifth value is the median."
+      },
+      {
+        "id": "supplied-mean-median-mode-023",
+        "number": 23,
+        "questionText": "Mean of 2 and 8 equals?",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "correctAnswer": "B",
+        "answerText": "5",
+        "explanation": "(2 + 8) ÷ 2 = 5."
+      },
+      {
+        "id": "supplied-mean-median-mode-024",
+        "number": 24,
+        "questionText": "Three numbers have mean 12. Two are 10 and 14. Third?",
+        "options": [
+          "10",
+          "12",
+          "14",
+          "16"
+        ],
+        "correctAnswer": "B",
+        "answerText": "12",
+        "explanation": "Three numbers with mean 12 total 36; 36 − 10 − 14 = 12."
+      },
+      {
+        "id": "supplied-mean-median-mode-025",
+        "number": 25,
+        "questionText": "If all values are identical, mean, median and mode are:",
+        "options": [
+          "Different",
+          "Equal",
+          "Undefined",
+          "Mode only"
+        ],
+        "correctAnswer": "B",
+        "answerText": "Equal",
+        "explanation": "If all values are the same, their mean, median, and mode are all that value."
+      },
+      {
+        "id": "supplied-mean-median-mode-026",
+        "number": 26,
+        "questionText": "A set has mean 50. Replacing 70 by 90 changes mean by +2. Number of values?",
+        "options": [
+          "8",
+          "9",
+          "10",
+          "11"
+        ],
+        "correctAnswer": "C",
+        "answerText": "10",
+        "explanation": "Replacing 70 with 90 adds 20 to the total; 20 ÷ n = 2, so n = 10."
+      },
+      {
+        "id": "supplied-mean-median-mode-027",
+        "number": 27,
+        "questionText": "Median of 4,6,9,11,13,15,17,20?",
+        "options": [
+          "10",
+          "10.5",
+          "11",
+          "12"
+        ],
+        "correctAnswer": "D",
+        "answerText": "12",
+        "explanation": "The middle two values are 11 and 13; their average is 12."
+      },
+      {
+        "id": "supplied-mean-median-mode-028",
+        "number": 28,
+        "questionText": "Which can have more than one value?",
+        "options": [
+          "Mean",
+          "Median",
+          "Mode",
+          "Range"
+        ],
+        "correctAnswer": "C",
+        "answerText": "Mode",
+        "explanation": "A data set can have multiple modes when several values tie for the highest frequency."
+      },
+      {
+        "id": "supplied-mean-median-mode-029",
+        "number": 29,
+        "questionText": "A data set has mean 24. Doubling every value gives mean:",
+        "options": [
+          "24",
+          "36",
+          "48",
+          "96"
+        ],
+        "correctAnswer": "C",
+        "answerText": "48",
+        "explanation": "Doubling every value doubles the mean: 24 × 2 = 48."
+      },
+      {
+        "id": "supplied-mean-median-mode-030",
+        "number": 30,
+        "questionText": "Mean of first 10 positive integers?",
+        "options": [
+          "5",
+          "5.5",
+          "6",
+          "6.5"
+        ],
+        "correctAnswer": "B",
+        "answerText": "5.5",
+        "explanation": "The mean of the first and last integers is (1 + 10) ÷ 2 = 5.5."
+      }
+    ]
+  },
+  {
+    "id": "supplied-measurement-conversions",
+    "title": "Measurement Conversions: Minefield",
+    "description": "30 questions on metric and imperial units, area, volume and speed.",
+    "subject": "MATHS",
+    "topicSlug": "measurement-conversions",
+    "difficulty": "HARD",
+    "timeLimitMinutes": 30,
+    "source": "Measurement_Conversions_Minefield_30Q.pdf",
+    "questions": [
+      {
+        "id": "supplied-measurement-conversions-001",
+        "number": 1,
+        "questionText": "Convert 4500 mm² to cm².",
+        "options": [
+          "4.5",
+          "45",
+          "450",
+          "0.45"
+        ],
+        "correctAnswer": "B",
+        "answerText": "45",
+        "explanation": "1 cm² = 100 mm², so 4,500 ÷ 100 = 45 cm²."
+      },
+      {
+        "id": "supplied-measurement-conversions-002",
+        "number": 2,
+        "questionText": "Convert 3.2 m² to cm².",
+        "options": [
+          "320",
+          "3200",
+          "32000",
+          "320000"
+        ],
+        "correctAnswer": "C",
+        "answerText": "32000",
+        "explanation": "1 m² = 10,000 cm²; 3.2 × 10,000 = 32,000 cm²."
+      },
+      {
+        "id": "supplied-measurement-conversions-003",
+        "number": 3,
+        "questionText": "Convert 0.75 km² to m².",
+        "options": [
+          "750",
+          "7500",
+          "750000",
+          "7500000"
+        ],
+        "correctAnswer": "C",
+        "answerText": "750000",
+        "explanation": "1 km² = 1,000,000 m²; 0.75 × 1,000,000 = 750,000 m²."
+      },
+      {
+        "id": "supplied-measurement-conversions-004",
+        "number": 4,
+        "questionText": "Convert 84000 cm³ to m³.",
+        "options": [
+          "0.084",
+          "0.84",
+          "8.4",
+          "0.0084"
+        ],
+        "correctAnswer": "A",
+        "answerText": "0.084",
+        "explanation": "1 m³ = 1,000,000 cm³; 84,000 ÷ 1,000,000 = 0.084 m³."
+      },
+      {
+        "id": "supplied-measurement-conversions-005",
+        "number": 5,
+        "questionText": "Convert 2.5 m³ to cm³.",
+        "options": [
+          "2500",
+          "250000",
+          "2500000",
+          "25000000"
+        ],
+        "correctAnswer": "C",
+        "answerText": "2500000",
+        "explanation": "1 m³ = 1,000,000 cm³; 2.5 m³ = 2,500,000 cm³."
+      },
+      {
+        "id": "supplied-measurement-conversions-006",
+        "number": 6,
+        "questionText": "Convert 3600000 mm³ to cm³.",
+        "options": [
+          "360",
+          "3600",
+          "36",
+          "3.6"
+        ],
+        "correctAnswer": "B",
+        "answerText": "3600",
+        "explanation": "1 cm³ = 1,000 mm³; 3,600,000 ÷ 1,000 = 3,600 cm³."
+      },
+      {
+        "id": "supplied-measurement-conversions-007",
+        "number": 7,
+        "questionText": "A field is 0.08 km². Area in m²?",
+        "options": [
+          "800",
+          "8000",
+          "80000",
+          "800000"
+        ],
+        "correctAnswer": "C",
+        "answerText": "80000",
+        "explanation": "1 km² = 1,000,000 m²; 0.08 km² = 80,000 m²."
+      },
+      {
+        "id": "supplied-measurement-conversions-008",
+        "number": 8,
+        "questionText": "Convert 125 in² to cm² (1 in = 2.54 cm).",
+        "options": [
+          "806.45",
+          "793.75",
+          "317.5",
+          "645.16"
+        ],
+        "correctAnswer": "A",
+        "answerText": "806.45",
+        "explanation": "Square the conversion: 125 × 2.54² = 806.45 cm²."
+      },
+      {
+        "id": "supplied-measurement-conversions-009",
+        "number": 9,
+        "questionText": "Convert 4.5 acres to m² (1 acre≈4046.86 m²).",
+        "options": [
+          "18211",
+          "18210.9",
+          "182108.7",
+          "1811"
+        ],
+        "correctAnswer": "B",
+        "answerText": "18210.9",
+        "explanation": "4.5 × 4,046.86 = 18,210.87, or about 18,210.9 m²."
+      },
+      {
+        "id": "supplied-measurement-conversions-010",
+        "number": 10,
+        "questionText": "Convert 72 km/h to m/s.",
+        "options": [
+          "18",
+          "20",
+          "22",
+          "24"
+        ],
+        "correctAnswer": "B",
+        "answerText": "20",
+        "explanation": "Convert km/h to m/s by dividing by 3.6: 72 ÷ 3.6 = 20."
+      },
+      {
+        "id": "supplied-measurement-conversions-011",
+        "number": 11,
+        "questionText": "Convert 15 m/s to km/h.",
+        "options": [
+          "36",
+          "45",
+          "54",
+          "60"
+        ],
+        "correctAnswer": "C",
+        "answerText": "54",
+        "explanation": "Convert m/s to km/h by multiplying by 3.6: 15 × 3.6 = 54."
+      },
+      {
+        "id": "supplied-measurement-conversions-012",
+        "number": 12,
+        "questionText": "Convert 2.4 litres to cm³.",
+        "options": [
+          "24",
+          "240",
+          "2400",
+          "24000"
+        ],
+        "correctAnswer": "C",
+        "answerText": "2400",
+        "explanation": "1 litre = 1,000 cm³, so 2.4 litres = 2,400 cm³."
+      },
+      {
+        "id": "supplied-measurement-conversions-013",
+        "number": 13,
+        "questionText": "Convert 0.045 m³ to litres.",
+        "options": [
+          "4.5",
+          "45",
+          "450",
+          "4500"
+        ],
+        "correctAnswer": "B",
+        "answerText": "45",
+        "explanation": "1 m³ = 1,000 litres; 0.045 × 1,000 = 45 litres."
+      },
+      {
+        "id": "supplied-measurement-conversions-014",
+        "number": 14,
+        "questionText": "Convert 560000 mm² to m².",
+        "options": [
+          "0.56",
+          "5.6",
+          "56",
+          "0.056"
+        ],
+        "correctAnswer": "A",
+        "answerText": "0.56",
+        "explanation": "1 m² = 1,000,000 mm²; 560,000 mm² = 0.56 m²."
+      },
+      {
+        "id": "supplied-measurement-conversions-015",
+        "number": 15,
+        "questionText": "Convert 3.5 hectares to m².",
+        "options": [
+          "350",
+          "3500",
+          "35000",
+          "350000"
+        ],
+        "correctAnswer": "C",
+        "answerText": "35000",
+        "explanation": "1 hectare = 10,000 m²; 3.5 hectares = 35,000 m²."
+      },
+      {
+        "id": "supplied-measurement-conversions-016",
+        "number": 16,
+        "questionText": "Convert 1.8 m² to mm².",
+        "options": [
+          "1800",
+          "180000",
+          "1800000",
+          "18000000"
+        ],
+        "correctAnswer": "C",
+        "answerText": "1800000",
+        "explanation": "1 m² = 1,000,000 mm²; 1.8 m² = 1,800,000 mm²."
+      },
+      {
+        "id": "supplied-measurement-conversions-017",
+        "number": 17,
+        "questionText": "A cube has volume 125 cm³. What is its edge length?",
+        "options": [
+          "4 cm",
+          "5 cm",
+          "6 cm",
+          "25 cm"
+        ],
+        "correctAnswer": "B",
+        "answerText": "5 cm",
+        "explanation": "The cube root of 125 cm³ is 5 cm, since 5³ = 125."
+      },
+      {
+        "id": "supplied-measurement-conversions-018",
+        "number": 18,
+        "questionText": "Convert 5000 cm² to m².",
+        "options": [
+          "0.5",
+          "5",
+          "0.05",
+          "50"
+        ],
+        "correctAnswer": "A",
+        "answerText": "0.5",
+        "explanation": "1 m² = 10,000 cm²; 5,000 ÷ 10,000 = 0.5 m²."
+      },
+      {
+        "id": "supplied-measurement-conversions-019",
+        "number": 19,
+        "questionText": "Convert 0.012 km³ to m³.",
+        "options": [
+          "12000",
+          "120000",
+          "12000000",
+          "120000000"
+        ],
+        "correctAnswer": "C",
+        "answerText": "12000000",
+        "explanation": "1 km³ = 1,000,000,000 m³; 0.012 km³ = 12,000,000 m³."
+      },
+      {
+        "id": "supplied-measurement-conversions-020",
+        "number": 20,
+        "questionText": "Which is larger?",
+        "options": [
+          "90000 mm²",
+          "0.09 m²",
+          "They are equal",
+          "Cannot tell"
+        ],
+        "correctAnswer": "C",
+        "answerText": "They are equal",
+        "explanation": "90,000 mm² ÷ 1,000,000 = 0.09 m², so the two are equal."
+      },
+      {
+        "id": "supplied-measurement-conversions-021",
+        "number": 21,
+        "questionText": "Convert 7 ft to cm (1 ft=30.48 cm).",
+        "options": [
+          "213.36",
+          "214.36",
+          "210.48",
+          "203.36"
+        ],
+        "correctAnswer": "A",
+        "answerText": "213.36",
+        "explanation": "7 × 30.48 = 213.36 cm."
+      },
+      {
+        "id": "supplied-measurement-conversions-022",
+        "number": 22,
+        "questionText": "Convert 120 imperial gallons to litres (1 gal≈4.546 L).",
+        "options": [
+          "454.6",
+          "545.52",
+          "554.6",
+          "455.2"
+        ],
+        "correctAnswer": "B",
+        "answerText": "545.52",
+        "explanation": "120 × 4.546 = 545.52 litres."
+      },
+      {
+        "id": "supplied-measurement-conversions-023",
+        "number": 23,
+        "questionText": "Convert 2.75 tonnes to kg.",
+        "options": [
+          "275",
+          "2750",
+          "27500",
+          "2.75"
+        ],
+        "correctAnswer": "B",
+        "answerText": "2750",
+        "explanation": "1 tonne = 1,000 kg; 2.75 tonnes = 2,750 kg."
+      },
+      {
+        "id": "supplied-measurement-conversions-024",
+        "number": 24,
+        "questionText": "Convert 4800000 cm³ to m³.",
+        "options": [
+          "4.8",
+          "48",
+          "0.48",
+          "0.048"
+        ],
+        "correctAnswer": "A",
+        "answerText": "4.8",
+        "explanation": "1 m³ = 1,000,000 cm³; 4,800,000 cm³ = 4.8 m³."
+      },
+      {
+        "id": "supplied-measurement-conversions-025",
+        "number": 25,
+        "questionText": "A room is 6 m by 4 m. Area in cm²?",
+        "options": [
+          "24000",
+          "240000",
+          "2400000",
+          "240"
+        ],
+        "correctAnswer": "B",
+        "answerText": "240000",
+        "explanation": "6 × 4 = 24 m²; 24 × 10,000 = 240,000 cm²."
+      },
+      {
+        "id": "supplied-measurement-conversions-026",
+        "number": 26,
+        "questionText": "Convert 0.0045 m² to cm².",
+        "options": [
+          "4.5",
+          "45",
+          "450",
+          "4500"
+        ],
+        "correctAnswer": "B",
+        "answerText": "45",
+        "explanation": "1 m² = 10,000 cm²; 0.0045 × 10,000 = 45 cm²."
+      },
+      {
+        "id": "supplied-measurement-conversions-027",
+        "number": 27,
+        "questionText": "Convert 900 cm³ to litres.",
+        "options": [
+          "0.09",
+          "0.9",
+          "9",
+          "90"
+        ],
+        "correctAnswer": "B",
+        "answerText": "0.9",
+        "explanation": "1 litre = 1,000 cm³; 900 cm³ = 0.9 litres."
+      },
+      {
+        "id": "supplied-measurement-conversions-028",
+        "number": 28,
+        "questionText": "Convert 14 square feet to square inches.",
+        "options": [
+          "168",
+          "144",
+          "2016",
+          "196"
+        ],
+        "correctAnswer": "C",
+        "answerText": "2016",
+        "explanation": "1 ft² = 144 in²; 14 × 144 = 2,016 in²."
+      },
+      {
+        "id": "supplied-measurement-conversions-029",
+        "number": 29,
+        "questionText": "A tank contains 0.35 m³ of water. How many litres?",
+        "options": [
+          "35",
+          "350",
+          "3500",
+          "35000"
+        ],
+        "correctAnswer": "B",
+        "answerText": "350",
+        "explanation": "1 m³ = 1,000 litres; 0.35 m³ = 350 litres."
+      },
+      {
+        "id": "supplied-measurement-conversions-030",
+        "number": 30,
+        "questionText": "Convert 2500000 mm³ to litres.",
+        "options": [
+          "2.5",
+          "25",
+          "0.25",
+          "250"
+        ],
+        "correctAnswer": "A",
+        "answerText": "2.5",
+        "explanation": "1 litre = 1,000,000 mm³; 2,500,000 mm³ = 2.5 litres."
+      }
+    ]
   }
 ];
