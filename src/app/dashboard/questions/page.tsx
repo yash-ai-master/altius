@@ -1,8 +1,6 @@
-"use client";
-
+import Link from "next/link";
 import { UpgradeGate } from "@/components/ui/upgrade-gate";
 import { Card } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
 
 export default function QuestionBankPage() {
   return (
@@ -10,16 +8,16 @@ export default function QuestionBankPage() {
       <div className="mx-auto max-w-2xl space-y-5">
         <div>
           <h1 className="font-heading text-2xl font-bold text-[var(--text)]">Question bank</h1>
-          <p className="mt-1 text-[var(--text-muted)]">The question library is currently empty.</p>
+          <p className="mt-1 text-[var(--text-muted)]">80 reviewed questions across three maths topics.</p>
         </div>
-        <Card className="flex items-start gap-3 p-5">
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--navy)]" />
-          <div>
-            <h2 className="font-semibold text-[var(--text)]">Questions have been cleared</h2>
-            <p className="mt-1 text-sm text-[var(--text-muted)]">
-              We have removed the old question bank and are leaving it empty for now. Your account and saved progress are unchanged.
-            </p>
-          </div>
+        <Card className="space-y-3 p-5">
+          <h2 className="font-semibold text-[var(--text)]">Ready to practise</h2>
+          <p className="text-sm text-[var(--text-muted)]">
+            Choose from numbers and place value, hard number sequences, or factors and multiples. Your answers are marked after you finish each set, with explanations to review.
+          </p>
+          <Link href="/dashboard/practice" className="inline-flex rounded-lg bg-[var(--teal-dark)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
+            Choose a practice set
+          </Link>
         </Card>
       </div>
     </UpgradeGate>
