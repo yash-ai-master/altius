@@ -143,6 +143,8 @@ model StudentProfile {
   learningJourney LearningJourney?
   purchasedAvatars PurchasedAvatar[]
   streakDays      Int            @default(0)
+  leaderboardOptIn Boolean       @default(false)
+  leaderboardDisplayName String?
   lastActiveDate  DateTime?
   totalXp         Int            @default(0)
   createdAt       DateTime       @default(now())
