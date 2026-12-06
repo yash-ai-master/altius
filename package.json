@@ -10,6 +10,7 @@
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "npx tsx prisma/seed.ts",
+    "db:seed:questions": "npx tsx prisma/seed-question-bank.ts",
     "db:reset": "prisma migrate reset"
   },
   "prisma": {
@@ -63,3 +64,4 @@
     "typescript": "^5"
   }
 }
+
