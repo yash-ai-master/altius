@@ -17,7 +17,10 @@ const prisma = createClient();
 async function main() {
   const topicNames: Record<string, string> = {
     algebra: "Algebra",
+    "dates-time": "Dates, Time and Timetables",
     "fractions-decimals": "Fractions & Decimals",
+    "measurement-conversions": "Measurement Conversions",
+    statistics: "Mean, Median and Mode",
     "number-operations": "Numbers and Operations",
     "number-sequences": "Number Sequences",
     "factors-multiples": "Factors and Multiples",
