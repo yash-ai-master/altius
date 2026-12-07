@@ -8,6 +8,7 @@ import { SubjectIcon } from "@/components/ui/subject-icon";
 import { Users, Target, BookOpen, TrendingUp, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getSubjectLabel, formatDate, getGrade } from "@/lib/utils";
+import { currentStreakDays } from "@/lib/streaks";
 import Link from "next/link";
 
 export default async function ParentDashboardPage() {
@@ -58,6 +59,7 @@ export default async function ParentDashboardPage() {
         </Card>
       ) : (
         children.map((child) => {
+          const streak = currentStreakDays(child.streakDays, child.lastActiveDate);
           const totalTests = child.testAttempts.length;
           const avgScore = totalTests > 0
             ? Math.round(child.testAttempts.reduce((sum, a) => sum + (a.percentage || 0), 0) / totalTests)
@@ -86,7 +88,7 @@ export default async function ParentDashboardPage() {
                     </h2>
                     <p className="text-sm text-gray-500">
                       {child.targetExamBoard} preparation
-                      {child.streakDays > 0 && ` · ${child.streakDays} day streak`}
+                      {streak > 0 && ` · ${streak} day streak`}
                     </p>
                   </div>
                 </div>
