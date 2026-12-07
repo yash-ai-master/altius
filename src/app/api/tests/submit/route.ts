@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { getSession } from "@/lib/auth-helpers";
+import { nextStreakDays } from "@/lib/streaks";
 
 const submitSchema = z.object({
   attemptId: z.string().min(1),
@@ -96,9 +97,18 @@ export async function POST(req: Request) {
         isCorrect: result.isCorrect,
       })),
     });
+    const profile = await tx.studentProfile.findUnique({
+      where: { id: attempt.studentId },
+      select: { streakDays: true, lastActiveDate: true },
+    });
+    const now = new Date();
     await tx.studentProfile.update({
       where: { id: attempt.studentId },
-      data: { totalXp: { increment: xpEarned }, lastActiveDate: new Date() },
+      data: {
+        totalXp: { increment: xpEarned },
+        streakDays: nextStreakDays(profile?.streakDays ?? 0, profile?.lastActiveDate ?? null, now),
+        lastActiveDate: now,
+      },
     });
     return true;
   });
