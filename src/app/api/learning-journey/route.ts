@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSession, ensureStudentProfile } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
+import { currentStreakDays, nextStreakDays } from "@/lib/streaks";
 
 export async function GET() {
   const session = await getSession();
@@ -43,7 +44,7 @@ export async function GET() {
     examMode,
     stats: {
       totalXp: student.totalXp,
-      streakDays: student.streakDays,
+      streakDays: currentStreakDays(student.streakDays, student.lastActiveDate),
     },
   });
 }
@@ -105,6 +106,7 @@ export async function POST(req: Request) {
     where: { id: student.id },
     data: {
       totalXp: { increment: xpEarned },
+      streakDays: nextStreakDays(student.streakDays, student.lastActiveDate),
       lastActiveDate: new Date(),
     },
   });

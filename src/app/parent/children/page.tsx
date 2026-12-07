@@ -6,6 +6,7 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 import { SubjectIcon } from "@/components/ui/subject-icon";
 import { Users, Trophy, Flame, Target, BookOpen } from "lucide-react";
 import { getSubjectLabel, getGrade } from "@/lib/utils";
+import { currentStreakDays } from "@/lib/streaks";
 
 export default async function ChildrenPage() {
   const session = await requireRole("PARENT");
@@ -56,6 +57,7 @@ export default async function ChildrenPage() {
         </Card>
       ) : (
         children.map((child) => {
+          const streak = currentStreakDays(child.streakDays, child.lastActiveDate);
           const totalTests = child.testAttempts.length;
           const avgScore = totalTests > 0
             ? Math.round(child.testAttempts.reduce((sum, a) => sum + (a.percentage || 0), 0) / totalTests)
@@ -104,7 +106,7 @@ export default async function ChildrenPage() {
                   </div>
                   <div className="text-center p-3 rounded-lg bg-gray-50">
                     <Flame className="h-5 w-5 text-orange-500 mx-auto mb-1" />
-                    <p className="text-lg font-bold text-[#0f172a]">{child.streakDays}</p>
+                    <p className="text-lg font-bold text-[#0f172a]">{streak}</p>
                     <p className="text-xs text-gray-500">Day Streak</p>
                   </div>
                 </div>

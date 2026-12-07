@@ -15,6 +15,9 @@ export default function SettingsPage() {
   const [saved, setSaved] = useState(false);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const [parentEmail, setParentEmail] = useState("");
+  const [linkedParentEmail, setLinkedParentEmail] = useState("");
+  const [saveError, setSaveError] = useState("");
   const [examBoard, setExamBoard] = useState("BOTH");
   const [examMode, setExamMode] = useState("ELEVEN_PLUS");
   const [notifications, setNotifications] = useState({
@@ -29,25 +32,46 @@ export default function SettingsPage() {
       setLastName((session.user as Record<string, string>).lastName || "");
     }
     fetch("/api/user/settings")
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error("Could not load your settings.");
+        return r.json();
+      })
       .then((data) => {
         if (data.examMode) setExamMode(data.examMode);
         if (data.examBoard) setExamBoard(data.examBoard);
+        if (data.notifications) setNotifications(data.notifications);
+        if (data.parentEmail) {
+          setParentEmail(data.parentEmail);
+          setLinkedParentEmail(data.parentEmail);
+        }
       })
       .catch(() => {});
   }, [session]);
 
   async function handleSave() {
     setSaving(true);
+    setSaveError("");
     try {
-      await fetch("/api/user/settings", {
+      const response = await fetch("/api/user/settings", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ firstName, lastName, examBoard, examMode, notifications }),
+        body: JSON.stringify({
+          firstName, lastName, examBoard, examMode, notifications,
+          ...(parentEmail.trim() && !linkedParentEmail ? { parentEmail: parentEmail.trim() } : {}),
+        }),
       });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not save your settings.");
+      if (data.linkedParentEmail) {
+        setParentEmail(data.linkedParentEmail);
+        setLinkedParentEmail(data.linkedParentEmail);
+      }
       setGlobalExamMode(examMode as "ELEVEN_PLUS" | "SATS");
       setSaved(true);
       setTimeout(() => setSaved(false), 2000);
+    } catch (cause) {
+      setSaveError(cause instanceof Error ? cause.message : "Could not save your settings.");
+      setSaved(false);
     } finally {
       setSaving(false);
     }
@@ -103,6 +127,37 @@ export default function SettingsPage() {
           </div>
         </CardContent>
       </Card>
+
+      {(session?.user as Record<string, string>)?.role === "STUDENT" && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Shield className="h-5 w-5 text-[var(--teal-dark)]" />
+              Parent account
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <p className="text-sm text-[var(--text-muted)]">
+              Link your student account to your parent&apos;s Altius account so they can view your progress.
+            </p>
+            <label htmlFor="parent-email" className="block text-sm font-medium text-[var(--text)]">Parent email</label>
+            <input
+              id="parent-email"
+              type="email"
+              value={parentEmail}
+              disabled={Boolean(linkedParentEmail)}
+              onChange={(event) => setParentEmail(event.target.value)}
+              placeholder="parent@example.com"
+              className="w-full max-w-md px-3 py-2 border border-[var(--border)] rounded-lg text-sm disabled:bg-[var(--surface)] disabled:text-[var(--text-muted)]"
+            />
+            {linkedParentEmail ? (
+              <p className="text-xs text-[var(--text-muted)]">Linked to {linkedParentEmail}.</p>
+            ) : (
+              <p className="text-xs text-[var(--text-muted)]">Enter the email used for your parent&apos;s account, then choose Save Changes.</p>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {/* Exam Mode Toggle */}
       <Card>
@@ -232,7 +287,8 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
-      <div className="flex justify-end">
+      <div className="flex flex-col items-end gap-2">
+        {saveError && <p role="alert" className="text-sm text-red-600">{saveError}</p>}
         <Button onClick={handleSave} disabled={saving} className="gap-2">
           {saving ? (
             <Loader2 className="h-4 w-4 animate-spin" />

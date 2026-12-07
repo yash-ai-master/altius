@@ -91,6 +91,7 @@ model User {
   lastName       String
   role           Role
   avatarUrl      String?
+  notificationPreferences Json?
   createdAt      DateTime           @default(now())
   updatedAt      DateTime           @updatedAt
   subscription   Subscription?
@@ -143,6 +144,8 @@ model StudentProfile {
   learningJourney LearningJourney?
   purchasedAvatars PurchasedAvatar[]
   streakDays      Int            @default(0)
+  leaderboardOptIn Boolean       @default(false)
+  leaderboardDisplayName String?
   lastActiveDate  DateTime?
   totalXp         Int            @default(0)
   createdAt       DateTime       @default(now())
