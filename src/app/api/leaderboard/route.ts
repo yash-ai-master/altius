@@ -2,6 +2,7 @@ import { type NextRequest } from "next/server";
 import { z } from "zod";
 import { getSession } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
+import { currentStreakDays } from "@/lib/streaks";
 
 function studentId(session: NonNullable<Awaited<ReturnType<typeof getSession>>>) {
   const user = session.user as typeof session.user & { id: string; role?: string };
@@ -34,22 +35,22 @@ export async function GET(request: NextRequest) {
   };
   const students = await db.studentProfile.findMany({
     where, orderBy: [{ totalXp: "desc" }, { id: "asc" }], take: 20,
-    select: { userId: true, leaderboardDisplayName: true, totalXp: true, streakDays: true },
+    select: { userId: true, leaderboardDisplayName: true, totalXp: true, streakDays: true, lastActiveDate: true },
   });
   const leaderboard = students.map((s, index) => ({
     rank: index + 1, displayName: s.leaderboardDisplayName ?? "Learner",
-    totalXp: s.totalXp, streakDays: s.streakDays,
+    totalXp: s.totalXp, streakDays: currentStreakDays(s.streakDays, s.lastActiveDate),
     level: Math.floor(s.totalXp / 500) + 1, isCurrentUser: s.userId === userId,
   }));
 
   let currentUserEntry = null;
   if (student.leaderboardOptIn && student.leaderboardDisplayName) {
-    const current = await db.studentProfile.findUnique({ where: { userId }, select: { totalXp: true, streakDays: true } });
+    const current = await db.studentProfile.findUnique({ where: { userId }, select: { totalXp: true, streakDays: true, lastActiveDate: true } });
     if (current) {
       const rank = await db.studentProfile.count({ where: { ...where, totalXp: { gt: current.totalXp } } });
       if (rank >= 20) currentUserEntry = {
         rank: rank + 1, displayName: student.leaderboardDisplayName,
-        totalXp: current.totalXp, streakDays: current.streakDays,
+        totalXp: current.totalXp, streakDays: currentStreakDays(current.streakDays, current.lastActiveDate),
         level: Math.floor(current.totalXp / 500) + 1, isCurrentUser: true,
       };
     }
