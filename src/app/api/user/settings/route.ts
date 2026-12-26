@@ -126,7 +126,7 @@ export async function PUT(req: Request) {
       return { linkedParentEmail };
     });
 
-    if ("error" in result) {
+    if ("error" in result && typeof result.error === "string") {
       const status = result.error.startsWith("No parent") ? 404 : 409;
       return NextResponse.json({ error: result.error }, { status });
     }
