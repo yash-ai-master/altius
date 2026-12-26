@@ -30,6 +30,13 @@ const curriculum: { code: string; name: string; blurb: string; topics: string[] 
   },
 ];
 
+const subjectTones = [
+  "border-sky-300 bg-sky-50/70",
+  "border-amber-300 bg-amber-50/70",
+  "border-violet-300 bg-violet-50/70",
+  "border-rose-300 bg-rose-50/70",
+];
+
 const steps = [
   {
     n: "1",
@@ -75,7 +82,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="bg-white pt-16 pb-12 sm:pt-24 sm:pb-16">
+      <section className="relative overflow-hidden bg-gradient-to-br from-teal-50 via-white to-amber-50/70 pt-16 pb-12 sm:pt-24 sm:pb-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <p className="text-sm font-medium text-[var(--teal-dark)] mb-4">
             GL &amp; CEM exam prep for Years 3&ndash;6
@@ -92,7 +99,7 @@ export default function HomePage() {
           </p>
           <div className="mt-8 flex items-center gap-4">
             <Link href="/register">
-              <Button size="lg" className="bg-[var(--navy)] text-white hover:bg-[var(--navy-light)] gap-2">
+              <Button size="lg" className="bg-teal-700 text-white hover:bg-teal-800 gap-2">
                 Try it free <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
@@ -105,7 +112,7 @@ export default function HomePage() {
       </section>
 
       {/* Example question */}
-      <section className="bg-[var(--surface)] border-y border-[var(--border)] py-14 sm:py-20">
+      <section className="border-y border-violet-100 bg-gradient-to-br from-violet-50/80 via-slate-50 to-sky-50/80 py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-6">
             Here&apos;s what a question looks like
@@ -113,7 +120,7 @@ export default function HomePage() {
 
           <div className="bg-white rounded-xl border border-[var(--border)] p-5 sm:p-8 shadow-sm">
             <div className="flex items-center gap-2 mb-4">
-              <span className="text-xs font-medium bg-sky-50 text-sky-700 px-2.5 py-1 rounded-full">Verbal Reasoning</span>
+              <span className="text-xs font-semibold bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full">Verbal Reasoning</span>
               <span className="text-xs text-[var(--text-muted)]">Year 5 difficulty</span>
             </div>
             <p className="text-[var(--text)] font-medium leading-relaxed mb-6">
@@ -125,7 +132,7 @@ export default function HomePage() {
             </p>
             <div className="grid grid-cols-2 gap-3 max-w-xs">
               <div className="px-4 py-2.5 rounded-lg border border-[var(--border)] text-sm text-center text-[var(--text-muted)]">plumb</div>
-              <div className="px-4 py-2.5 rounded-lg border-2 border-[var(--teal)] bg-[var(--teal)]/5 text-sm text-center font-medium text-[var(--teal-dark)]">found</div>
+              <div className="px-4 py-2.5 rounded-lg border-2 border-teal-500 bg-teal-50 text-sm text-center font-medium text-[var(--teal-dark)]">found</div>
               <div className="px-4 py-2.5 rounded-lg border border-[var(--border)] text-sm text-center text-[var(--text-muted)]">under</div>
               <div className="px-4 py-2.5 rounded-lg border border-[var(--border)] text-sm text-center text-[var(--text-muted)]">leak</div>
             </div>
@@ -147,7 +154,7 @@ export default function HomePage() {
       </section>
 
       {/* How it works */}
-      <section className="py-14 sm:py-20 bg-white">
+      <section className="bg-amber-50/40 py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[var(--text)] mb-2">
             How it works
@@ -173,7 +180,7 @@ export default function HomePage() {
       </section>
 
       {/* What the parent dashboard shows */}
-      <section className="py-14 sm:py-20 bg-[var(--surface)] border-y border-[var(--border)]">
+      <section className="border-y border-indigo-100 bg-indigo-50/60 py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[var(--text)] mb-2">
             You see exactly where they stand
@@ -236,7 +243,7 @@ export default function HomePage() {
       </section>
 
       {/* Curriculum coverage */}
-      <section className="py-14 sm:py-20 bg-white">
+      <section className="bg-rose-50/30 py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[var(--text)] mb-2">
             The full syllabus, covered
@@ -247,10 +254,10 @@ export default function HomePage() {
           </p>
 
           <div className="space-y-6">
-            {curriculum.map((subject) => (
-              <div key={subject.code} className="p-4 sm:p-5 rounded-lg border border-[var(--border)] hover:bg-[var(--surface)] transition-colors">
+            {curriculum.map((subject, index) => (
+              <div key={subject.code} className={`p-4 sm:p-5 rounded-xl border border-l-4 ${subjectTones[index % subjectTones.length]} hover:shadow-sm transition-all`}>
                 <div className="flex items-start gap-4">
-                  <span className="font-heading text-lg font-bold text-[var(--navy)] bg-[var(--surface)] rounded-lg w-12 h-12 flex items-center justify-center shrink-0">
+                  <span className="font-heading text-lg font-bold text-[var(--navy)] bg-white/80 rounded-lg w-12 h-12 flex items-center justify-center shrink-0">
                     {subject.code}
                   </span>
                   <div className="min-w-0">
@@ -272,7 +279,7 @@ export default function HomePage() {
       </section>
 
       {/* GL or CEM guide */}
-      <section className="py-14 sm:py-20 bg-[var(--surface)] border-y border-[var(--border)]">
+      <section className="border-y border-amber-100 bg-amber-50/60 py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[var(--text)] mb-2">
             GL or CEM? Here&apos;s how to tell
@@ -318,7 +325,7 @@ export default function HomePage() {
           </h2>
           <div className="space-y-6">
             {testimonials.map((t) => (
-              <blockquote key={t.name} className="border-l-2 border-[var(--teal)] pl-5">
+              <blockquote key={t.name} className="border-l-2 border-teal-500 pl-5">
                 <p className="text-[var(--text)] leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
                 <footer className="mt-2 text-sm text-[var(--text-muted)]">
                   {t.name} &middot; {t.detail}
@@ -422,7 +429,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 sm:py-20 bg-[var(--surface)] border-t border-[var(--border)]">
+      <section className="border-t border-teal-100 bg-gradient-to-r from-teal-50 via-violet-50/70 to-amber-50 py-16 sm:py-20">
         <div className="mx-auto max-w-2xl px-4 sm:px-6 text-center">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[var(--text)] mb-3">
             Start practising today
@@ -432,7 +439,7 @@ export default function HomePage() {
             No card, no trial clock.
           </p>
           <Link href="/register">
-            <Button size="lg" className="bg-[var(--navy)] text-white hover:bg-[var(--navy-light)] gap-2">
+            <Button size="lg" className="bg-teal-700 text-white hover:bg-teal-800 gap-2">
               Create free account <ArrowRight className="h-4 w-4" />
             </Button>
           </Link>
