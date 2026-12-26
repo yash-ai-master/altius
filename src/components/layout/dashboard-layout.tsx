@@ -1,16 +1,12 @@
 import { Sidebar } from "./sidebar";
-import { ChatWidget } from "@/components/ui/chat-widget";
 
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[var(--surface)] overflow-x-hidden">
+    <div className="min-h-screen overflow-x-hidden bg-[var(--surface)]">
       <Sidebar />
-      <main className="lg:pl-64 pt-16 w-full overflow-x-hidden">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-          {children}
-        </div>
+      <main className="w-full overflow-x-hidden pt-16 lg:pl-64">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">{children}</div>
       </main>
-      <ChatWidget />
     </div>
   );
 }
