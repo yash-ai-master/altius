@@ -75,32 +75,35 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="bg-white pt-16 pb-12 sm:pt-24 sm:pb-16">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <p className="text-sm font-medium text-[var(--teal-dark)] mb-4">
-            GL &amp; CEM exam prep for Years 3&ndash;6
-          </p>
-          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text)] leading-tight tracking-tight">
-            Your child&apos;s 11+ exam is coming.
-            <br className="hidden sm:block" />
-            <span className="text-[var(--text-muted)]">Are they ready?</span>
-          </h1>
-          <p className="mt-5 text-base sm:text-lg text-[var(--text-muted)] max-w-xl leading-relaxed">
-            Altius generates exam-style questions across all four subjects,
-            adjusts difficulty based on how they&apos;re doing, and shows you
-            exactly which topics need more work.
-          </p>
-          <div className="mt-8 flex items-center gap-4">
-            <Link href="/register">
-              <Button size="lg" className="bg-[var(--navy)] text-white hover:bg-[var(--navy-light)] gap-2">
-                Try it free <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-            <span className="text-sm text-[var(--text-muted)]">No card needed</span>
+      <section className="relative overflow-hidden border-b border-slate-200 bg-white">
+        <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-teal-100/70 blur-3xl" />
+        <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[.16em] text-teal-800">
+              <span className="h-2 w-2 rounded-full bg-teal-500" /> Practice, one question at a time
+            </span>
+            <h1 className="mt-6 max-w-2xl font-heading text-4xl font-bold leading-[1.08] tracking-tight text-slate-950 sm:text-6xl">
+              Find your next question.
+              <span className="mt-2 block text-teal-700">Build your confidence.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
+              A focused question bank for 11+ maths. Pick a topic, practise at your pace, and review clear explanations when you finish.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/register"><Button size="lg" className="gap-2 bg-slate-950 text-white hover:bg-slate-800">Explore the question bank <ArrowRight className="h-4 w-4" /></Button></Link>
+              <Link href="/register"><Button size="lg" variant="secondary">Start a practice set</Button></Link>
+            </div>
+            <p className="mt-4 text-sm text-slate-500">9 topic collections · 260 reviewed questions</p>
           </div>
-          <p className="mt-4 text-xs text-[var(--text-muted)]">
-            Works on laptop, tablet and phone &mdash; practise anywhere.
-          </p>
+          <div className="rounded-[2rem] border border-slate-200 bg-slate-50 p-4 shadow-[0_24px_70px_-36px_rgba(15,23,42,.35)] sm:p-6">
+            <div className="rounded-2xl bg-white p-5 shadow-sm sm:p-7">
+              <div className="flex items-center justify-between"><span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">NUMBER SEQUENCES</span><span className="text-xs text-slate-400">Question 4 of 12</span></div>
+              <p className="mt-7 text-xs font-semibold uppercase tracking-wider text-slate-400">What comes next?</p>
+              <p className="mt-2 font-heading text-2xl font-semibold tracking-wide text-slate-900 sm:text-3xl">4, 9, 19, 39, ?</p>
+              <div className="mt-6 grid grid-cols-2 gap-3">{["59", "79", "78", "80"].map((answer, index) => <div key={answer} className={`rounded-xl border px-4 py-3 text-sm font-medium ${index === 1 ? "border-teal-500 bg-teal-50 text-teal-900 ring-2 ring-teal-100" : "border-slate-200 bg-white text-slate-600"}`}>{String.fromCharCode(65 + index)}. {answer}</div>)}</div>
+              <div className="mt-5 flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">✓</span>Correct — double each number, then add one.</div>
+            </div>
+          </div>
         </div>
       </section>
 
