@@ -61,14 +61,6 @@ async function main() {
     topics.push(topic);
   }
 
-  await prisma.testAnswer.deleteMany({});
-  await prisma.generatedQuestion.deleteMany({});
-  await prisma.question.deleteMany({});
-  await prisma.test.updateMany({ data: { questionIds: [] } });
-  await prisma.testAttempt.updateMany({ data: { questionIds: [] } });
-  await prisma.learningJourneyDay.updateMany({ data: { questionsIds: [] } });
-  console.log("Question banks are cleared and seeding is paused.");
-
   // Create demo users
   const parentPass = await hash("password123", 12);
   const studentPass = await hash("password123", 12);
@@ -159,3 +151,4 @@ async function main() {
 main()
   .catch(console.error)
   .finally(() => prisma.$disconnect());
+

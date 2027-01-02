@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { DayChangeRefresh } from "@/components/ui/day-change-refresh";
 import Link from "next/link";
 import { getSubjectLabel, getVisibleSubjects } from "@/lib/utils";
+import { currentStreakDays } from "@/lib/streaks";
 
 function getGrade(score: number): { label: string; color: string } {
   if (score >= 95) return { label: "A*", color: "text-[var(--gold)]" };
@@ -148,6 +149,7 @@ export default async function DashboardPage() {
     }
   }
 
+  const currentStreak = currentStreakDays(student.streakDays, student.lastActiveDate);
   const examMode = student.examMode || "ELEVEN_PLUS";
   const visibleSubjects = getVisibleSubjects(examMode);
 
@@ -206,7 +208,7 @@ export default async function DashboardPage() {
           {getGreeting()}, {firstName}
         </h1>
         <p className="text-[var(--text-muted)] mt-1 leading-relaxed">
-          {getEncouragement(student.streakDays, overallReadiness, totalAttempts, trendDiff)}
+          {getEncouragement(currentStreak, overallReadiness, totalAttempts, trendDiff)}
         </p>
       </div>
 
@@ -274,9 +276,9 @@ export default async function DashboardPage() {
         <div className="grid grid-cols-3 gap-3">
           <div className="rounded-xl border border-[var(--border)] p-4 text-center">
             <div className="flex justify-center mb-1.5">
-              <Flame className={`h-5 w-5 ${student.streakDays >= 7 ? "text-orange-500" : "text-[var(--text-muted)]"}`} />
+              <Flame className={`h-5 w-5 ${currentStreak >= 7 ? "text-orange-500" : "text-[var(--text-muted)]"}`} />
             </div>
-            <p className="font-heading text-2xl font-bold text-[var(--text)]">{student.streakDays}</p>
+            <p className="font-heading text-2xl font-bold text-[var(--text)]">{currentStreak}</p>
             <p className="text-xs text-[var(--text-muted)] mt-0.5">day streak</p>
           </div>
           <div className="rounded-xl border border-[var(--border)] p-4 text-center">
@@ -297,12 +299,12 @@ export default async function DashboardPage() {
       )}
 
       {/* 4. Streak encouragement — only when there's something to say */}
-      {student.streakDays > 0 && student.streakDays < 30 && (
+      {currentStreak > 0 && currentStreak < 30 && (
         <div className="rounded-xl bg-orange-50 border border-orange-100 px-4 py-3 flex items-center gap-3">
           <Flame className="h-5 w-5 text-orange-500 shrink-0" />
           <p className="text-sm text-orange-800">
-            <span className="font-semibold">{student.streakDays}-day streak.</span>
-            {" "}{getStreakMessage(student.streakDays)}.
+            <span className="font-semibold">{currentStreak}-day streak.</span>
+            {" "}{getStreakMessage(currentStreak)}.
           </p>
         </div>
       )}
